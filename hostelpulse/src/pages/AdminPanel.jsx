@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { useData } from "../context/DataContext";
 import { DAYS, DAY_LABELS } from "../data/menuData";
-import { parseMenuText } from "../lib/parseMenuOcr";
+import { parseMenuOcr } from "../lib/parseMenuOcr";
+import { preprocessImageForOcr } from "../lib/preprocessOcr";
 import { checkImageSafety } from "../lib/checkImageSafety";
 
 const ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || "admin123";
@@ -73,17 +74,20 @@ export default function AdminPanel({ showToast }) {
       setOcrStatus("Checking image safety...");
       await checkImageSafety(file);
 
-      setOcrStatus("Scanning menu text (0%)...");
-      const Tesseract = await import("tesseract.js");
-      const { data: { text } } = await Tesseract.recognize(file, "eng", {
+      setOcrStatus("Enhancing & scanning menu text (0%)...");
+      const processedBlob = await preprocessImageForOcr(file);
+      const { createWorker } = await import("tesseract.js");
+      const worker = await createWorker("eng", 1, {
         logger: (m) => {
           if (m.status === "recognizing text") {
             setOcrStatus(`Scanning menu text (${Math.round(m.progress * 100)}%)...`);
           }
         },
       });
-      setOcrText(text);
-      const { menu: updatedMenu, extractedCount } = parseMenuText(text, weeklyMenu);
+      const { data } = await worker.recognize(processedBlob, {}, { blocks: true });
+      await worker.terminate();
+      setOcrText(data.text || "");
+      const { menu: updatedMenu, extractedCount } = parseMenuOcr(data, weeklyMenu);
       await replaceWeeklyMenu(updatedMenu);
       setOcrStatus(extractedCount > 0 ? `Auto-updated ${extractedCount} dishes from photo!` : "Scanned photo, but no day/dish names matched clearly. You can review text below.");
       showToast(extractedCount > 0 ? `Menu auto-updated (${extractedCount} dishes)!` : "OCR finished — check extracted text");
