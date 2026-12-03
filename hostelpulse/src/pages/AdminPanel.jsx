@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { useData } from "../context/DataContext";
 import { DAYS, DAY_LABELS } from "../data/menuData";
+import { parseMenuText } from "../lib/parseMenuOcr";
+import { checkImageSafety } from "../lib/checkImageSafety";
 
 const ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || "admin123";
 
@@ -32,6 +34,7 @@ export default function AdminPanel({ showToast }) {
     updateMenuDish,
     deleteMenuDish,
     resetMenuToDefault,
+    replaceWeeklyMenu,
     deleteNglMessage,
     updateComplaintStatus,
     deleteComplaint,
@@ -60,6 +63,35 @@ export default function AdminPanel({ showToast }) {
   const [newNoticeTag, setNewNoticeTag] = useState("Important");
 
   const [newCode, setNewCode] = useState(accessCode);
+  const [ocrStatus, setOcrStatus] = useState("");
+  const [ocrText, setOcrText] = useState("");
+
+  const handleMenuPhotoUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      setOcrStatus("Checking image safety...");
+      await checkImageSafety(file);
+
+      setOcrStatus("Scanning menu text (0%)...");
+      const Tesseract = await import("tesseract.js");
+      const { data: { text } } = await Tesseract.recognize(file, "eng", {
+        logger: (m) => {
+          if (m.status === "recognizing text") {
+            setOcrStatus(`Scanning menu text (${Math.round(m.progress * 100)}%)...`);
+          }
+        },
+      });
+      setOcrText(text);
+      const { menu: updatedMenu, extractedCount } = parseMenuText(text, weeklyMenu);
+      await replaceWeeklyMenu(updatedMenu);
+      setOcrStatus(extractedCount > 0 ? `Auto-updated ${extractedCount} dishes from photo!` : "Scanned photo, but no day/dish names matched clearly. You can review text below.");
+      showToast(extractedCount > 0 ? `Menu auto-updated (${extractedCount} dishes)!` : "OCR finished — check extracted text");
+    } catch (err) {
+      setOcrStatus(err.message || "Failed to scan menu.");
+      showToast(err.message || "Failed to scan menu");
+    }
+  };
 
   const handleUnlock = (e) => {
     e.preventDefault();
@@ -146,6 +178,32 @@ export default function AdminPanel({ showToast }) {
       {/* TAB 1: MENU MANAGER */}
       {tab === "menu" && (
         <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div style={{ padding: "1rem", borderRadius: "0.75rem", background: "rgba(37,99,235,0.06)", border: "1px dashed var(--primary)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
+              <div>
+                <h3 style={{ fontSize: 15, fontWeight: 700, display: "flex", alignItems: "center", gap: 6 }}>
+                  <span className="material-symbols-outlined" style={{ color: "var(--primary)", fontSize: 20 }}>document_scanner</span>
+                  Auto-Update Menu from Photo (OCR)
+                </h3>
+                <p style={{ fontSize: 12, color: "var(--on-surface-variant)", marginTop: 2 }}>
+                  Upload the weekly/monthly mess menu photo — dishes will be extracted & updated automatically!
+                </p>
+              </div>
+              <label className="btn btn-primary" style={{ cursor: "pointer" }}>
+                <span className="material-symbols-outlined" style={{ fontSize: 18 }}>upload_file</span>
+                Upload Menu Photo
+                <input type="file" accept="image/*" onChange={handleMenuPhotoUpload} style={{ display: "none" }} />
+              </label>
+            </div>
+            {ocrStatus && <p style={{ fontSize: 12, fontWeight: 600, color: "var(--primary-dark)", marginTop: 8 }}>{ocrStatus}</p>}
+            {ocrText && (
+              <details style={{ marginTop: 8 }}>
+                <summary style={{ fontSize: 12, cursor: "pointer", color: "var(--on-surface-variant)" }}>View raw extracted OCR text</summary>
+                <pre style={{ fontSize: 11, whiteSpace: "pre-wrap", background: "var(--card)", padding: 8, borderRadius: 6, marginTop: 4, maxHeight: 140, overflowY: "auto" }}>{ocrText}</pre>
+              </details>
+            )}
+          </div>
+
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
             <h2 style={{ fontSize: 18, fontWeight: 600 }}>Edit Weekly Mess Menu</h2>
             <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { resetMenuToDefault(); showToast("Menu reset to default"); }}>

@@ -16,6 +16,14 @@ export function getTodayKey() {
   return map[dayIndex];
 }
 
+export function getCurrentMealKey() {
+  const hour = new Date().getHours();
+  if (hour >= 5 && hour < 11) return "breakfast";
+  if (hour >= 11 && hour < 16) return "lunch";
+  if (hour >= 16 && hour < 19) return "snacks";
+  return "dinner";
+}
+
 const makeDishes = (day, meal, items) =>
   items.map((name, idx) => ({
     id: `${day}-${meal}-${idx}`,

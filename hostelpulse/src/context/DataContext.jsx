@@ -353,6 +353,11 @@ export function DataProvider({ children }) {
     await saveConfigToCloud("weekly_menu", WEEKLY_MENU);
   };
 
+  const replaceWeeklyMenu = async (newMenu) => {
+    setWeeklyMenu(newMenu);
+    await saveConfigToCloud("weekly_menu", newMenu);
+  };
+
   const deleteNglMessage = async (id) => {
     setNglMessages(prev => prev.filter(m => m.id !== id));
     if (supabase) await supabase.from("ngl_messages").delete().eq("id", id);
@@ -438,6 +443,7 @@ export function DataProvider({ children }) {
       updateMenuDish,
       deleteMenuDish,
       resetMenuToDefault,
+      replaceWeeklyMenu,
       deleteNglMessage,
       updateComplaintStatus,
       deleteComplaint,

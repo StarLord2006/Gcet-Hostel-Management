@@ -86,6 +86,11 @@ create table if not exists app_config (
   updated_at timestamptz default now()
 );
 
+-- Grant schema & table permissions to anon and authenticated roles
+grant usage on schema public to anon, authenticated;
+grant all on all tables in schema public to anon, authenticated;
+grant all on all sequences in schema public to anon, authenticated;
+
 -- Enable Row Level Security (RLS) with open anonymous policies for hostel students
 alter table dish_ratings enable row level security;
 alter table dish_suggestions enable row level security;
@@ -97,22 +102,46 @@ alter table app_reviews enable row level security;
 alter table app_upvotes enable row level security;
 alter table app_config enable row level security;
 
-create policy "Public read/write dish_ratings" on dish_ratings for all using (true) with check (true);
-create policy "Public read/write dish_suggestions" on dish_suggestions for all using (true) with check (true);
-create policy "Public read/write complaints" on complaints for all using (true) with check (true);
-create policy "Public read/write ngl_messages" on ngl_messages for all using (true) with check (true);
-create policy "Public read/write notices" on notices for all using (true) with check (true);
-create policy "Public read/write lost_found" on lost_found for all using (true) with check (true);
-create policy "Public read/write app_reviews" on app_reviews for all using (true) with check (true);
-create policy "Public read/write app_upvotes" on app_upvotes for all using (true) with check (true);
-create policy "Public read/write app_config" on app_config for all using (true) with check (true);
+drop policy if exists "Public read/write dish_ratings" on dish_ratings;
+drop policy if exists "Public read/write dish_suggestions" on dish_suggestions;
+drop policy if exists "Public read/write complaints" on complaints;
+drop policy if exists "Public read/write ngl_messages" on ngl_messages;
+drop policy if exists "Public read/write notices" on notices;
+drop policy if exists "Public read/write lost_found" on lost_found;
+drop policy if exists "Public read/write app_reviews" on app_reviews;
+drop policy if exists "Public read/write app_upvotes" on app_upvotes;
+drop policy if exists "Public read/write app_config" on app_config;
 
--- Enable Realtime for live updates across all students
-alter publication supabase_realtime add table dish_ratings, dish_suggestions, complaints, ngl_messages, notices, lost_found, app_reviews, app_upvotes, app_config;
+create policy "Public read/write dish_ratings" on dish_ratings for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write dish_suggestions" on dish_suggestions for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write complaints" on complaints for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write ngl_messages" on ngl_messages for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write notices" on notices for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write lost_found" on lost_found for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write app_reviews" on app_reviews for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write app_upvotes" on app_upvotes for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write app_config" on app_config for all to anon, authenticated using (true) with check (true);
+
+-- Enable Realtime safely (ignore if already added)
+do $$
+declare
+  t text;
+begin
+  foreach t in array array['dish_ratings','dish_suggestions','complaints','ngl_messages','notices','lost_found','app_reviews','app_upvotes','app_config']
+  loop
+    begin
+      execute format('alter publication supabase_realtime add table %I', t);
+    exception when duplicate_object then
+      null;
+    end;
+  end loop;
+end $$;
 
 -- Storage bucket for uploaded photos
 insert into storage.buckets (id, name, public) values ('hostel-photos', 'hostel-photos', true)
 on conflict (id) do nothing;
 
-create policy "Public upload hostel-photos" on storage.objects for insert with check (bucket_id = 'hostel-photos');
-create policy "Public read hostel-photos" on storage.objects for select using (bucket_id = 'hostel-photos');
+drop policy if exists "Public upload hostel-photos" on storage.objects;
+drop policy if exists "Public read hostel-photos" on storage.objects;
+create policy "Public upload hostel-photos" on storage.objects for insert to anon, authenticated with check (bucket_id = 'hostel-photos');
+create policy "Public read hostel-photos" on storage.objects for select to anon, authenticated using (bucket_id = 'hostel-photos');

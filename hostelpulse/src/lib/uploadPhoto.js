@@ -1,8 +1,12 @@
 import { supabase } from "./supabase";
 import { fileToDataUrl } from "../utils/fileToDataUrl";
+import { checkImageSafety } from "./checkImageSafety";
 
 export async function uploadPhoto(file, folder = "general") {
   if (!file) return null;
+
+  // Block sexual/NSFW or harmful images before uploading
+  await checkImageSafety(file);
 
   if (supabase) {
     const ext = file.name?.split(".").pop() || "jpg";

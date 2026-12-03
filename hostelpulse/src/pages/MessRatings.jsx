@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from "react";
 import { useData } from "../context/DataContext";
-import { DAYS, DAY_LABELS, getTodayKey } from "../data/menuData";
+import { DAYS, DAY_LABELS, getTodayKey, getCurrentMealKey } from "../data/menuData";
 import { uploadPhoto } from "../lib/uploadPhoto";
 
 const TAGS = ["Too oily", "Too salty", "Undercooked", "Great!"];
@@ -88,8 +88,9 @@ export default function MessRatings({ showToast, search = "" }) {
   } = useData();
 
   const todayKey = getTodayKey();
+  const currentMealKey = getCurrentMealKey();
   const [selectedDay, setSelectedDay] = useState(todayKey);
-  const [activeMeal, setActiveMeal] = useState("lunch");
+  const [activeMeal, setActiveMeal] = useState(currentMealKey);
   const [suggestionInput, setSuggestionInput] = useState("");
 
   const q = search.trim().toLowerCase();
@@ -173,7 +174,7 @@ export default function MessRatings({ showToast, search = "" }) {
                       color: activeMeal === m.id ? "white" : "var(--on-surface-variant)",
                       fontWeight: 600, fontSize: 13, transition: "all 0.15s"
                     }}>
-                    {m.label}
+                    {m.label}{m.id === currentMealKey ? " • Now" : ""}
                   </button>
                 ))}
               </div>
