@@ -8,20 +8,22 @@ export async function preprocessImageForOcr(file) {
       el.src = url;
     });
 
-    const scale = img.width < 1200 ? 2 : 1;
+    const scale = img.width < 1600 ? 2 : 1;
     const canvas = document.createElement("canvas");
     canvas.width = img.width * scale;
     canvas.height = img.height * scale;
     const ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
-    // High-contrast grayscale for cleaner table OCR
+    // Gentle grayscale + contrast stretch (preserves thin letters like i, l, t)
     const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const d = imageData.data;
     for (let i = 0; i < d.length; i += 4) {
       const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-      const boosted = gray > 155 ? 255 : gray < 95 ? 0 : (gray - 95) * 4.2;
-      d[i] = d[i + 1] = d[i + 2] = Math.min(255, Math.max(0, boosted));
+      const contrasted = Math.min(255, Math.max(0, (gray - 128) * 1.35 + 135));
+      d[i] = d[i + 1] = d[i + 2] = contrasted;
     }
     ctx.putImageData(imageData, 0, 0);
 

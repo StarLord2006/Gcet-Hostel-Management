@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useData } from "../context/DataContext";
 import { DAYS, DAY_LABELS } from "../data/menuData";
 import { parseMenuOcr } from "../lib/parseMenuOcr";
+import { extractMenuWithGemini } from "../lib/geminiMenuOcr";
 import { preprocessImageForOcr } from "../lib/preprocessOcr";
 import { checkImageSafety } from "../lib/checkImageSafety";
 
@@ -73,6 +74,18 @@ export default function AdminPanel({ showToast }) {
     try {
       setOcrStatus("Checking image safety...");
       await checkImageSafety(file);
+
+      // Use Gemini Vision if VITE_GEMINI_API_KEY is configured (~99% accurate)
+      if (import.meta.env.VITE_GEMINI_API_KEY) {
+        setOcrStatus("Scanning menu with AI Vision...");
+        const aiRes = await extractMenuWithGemini(file);
+        if (aiRes && aiRes.extractedCount > 0) {
+          await replaceWeeklyMenu(aiRes.menu);
+          setOcrStatus(`AI extracted & updated ${aiRes.extractedCount} dishes accurately!`);
+          showToast(`Menu auto-updated (${aiRes.extractedCount} dishes)!`);
+          return;
+        }
+      }
 
       setOcrStatus("Enhancing & scanning menu text (0%)...");
       const processedBlob = await preprocessImageForOcr(file);

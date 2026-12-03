@@ -1,11 +1,25 @@
 import { DAYS } from "../data/menuData.js";
 
 function cleanDishName(str) {
-  return str
-    .replace(/[|•✓✔*_=~[\]{}]+/g, " ")
+  let s = str
+    .replace(/[|•✓✔*_=~[\]{}'"`]+/g, " ")
     .replace(/\s+/g, " ")
-    .replace(/^[-:.,/\s]+|[-:.,/\s]+$/g, "")
+    .replace(/^[-:.,/!\s]+|[-:.,/!\s]+$/g, "")
     .trim();
+
+  // Fix common Tesseract typos on Indian hostel mess menus
+  const fixes = [
+    [/butter\s*r[oaie]{1,3}t?i?/i, "Butter Roti"],
+    [/steamed\s*r[il1ec]{2,4}/i, "Steamed Rice"],
+    [/green\s*sa[ls].*p[il1c]{1,3}k?[le]{0,2}/i, "Green Salad / Pickle"],
+    [/geesewo.*|geensasa.*/i, "Green Salad / Pickle"],
+    [/m[il1]k\s*\(?\s*200\s*m[l1]?\s*\)?/i, "Milk (200ml)"],
+    [/veg\s*sop?b?um\s*biryani/i, "Veg Soy Dum Biryani"],
+  ];
+  for (const [rx, rep] of fixes) {
+    if (rx.test(s)) return rep;
+  }
+  return s;
 }
 
 export function parseMenuOcr(ocrData, fallbackMenu) {
@@ -29,7 +43,7 @@ export function parseMenuOcr(ocrData, fallbackMenu) {
     if (match) mealAnchors.push({ key, x: (match.bbox.x0 + match.bbox.x1) / 2, y: match.bbox.y1 });
   };
   findCol(/break\s*fast|br[ea]k/i, "breakfast");
-  findCol(/lunch|lunc/i, "lunch");
+  findCol(/[wl]u?nch|lunc/i, "lunch");
   findCol(/snack|even[il]ng/i, "snacks");
   findCol(/dinn?er|din[ea]r/i, "dinner");
   mealAnchors.sort((a, b) => a.x - b.x);
@@ -39,19 +53,33 @@ export function parseMenuOcr(ocrData, fallbackMenu) {
   const DAY_PREFIX = {
     monday: /^mon/i,
     tuesday: /^tue/i,
-    wednesday: /^wed/i,
-    thursday: /^thu/i,
-    friday: /^fri/i,
+    wednesday: /^(wed|eon)/i,
+    thursday: /^(thu|oro)/i,
+    friday: /^(fri|eio)/i,
     saturday: /^sat/i,
     sunday: /^sun/i,
   };
-  DAYS.forEach(day => {
+  DAYS.forEach((day, idx) => {
     const match = words.find(w => DAY_PREFIX[day].test(w.text.replace(/[^a-z]/gi, "")) && w.bbox);
     if (match) {
-      dayAnchors.push({ day, y: (match.bbox.y0 + match.bbox.y1) / 2, xEnd: match.bbox.x1 });
+      dayAnchors.push({ day, idx, y: (match.bbox.y0 + match.bbox.y1) / 2, xEnd: match.bbox.x1 });
     }
   });
-  dayAnchors.sort((a, b) => a.y - b.y);
+  dayAnchors.sort((a, b) => a.idx - b.idx);
+
+  // Interpolate any missing days if at least 2 days (e.g. Monday & Sunday) were found
+  if (dayAnchors.length >= 2 && dayAnchors.length < 7) {
+    const first = dayAnchors[0];
+    const last = dayAnchors[dayAnchors.length - 1];
+    const stepY = (last.y - first.y) / Math.max(1, last.idx - first.idx);
+    const maxEnd = Math.max(...dayAnchors.map(d => d.xEnd));
+    DAYS.forEach((day, idx) => {
+      if (!dayAnchors.some(d => d.day === day)) {
+        dayAnchors.push({ day, idx, y: first.y + (idx - first.idx) * stepY, xEnd: maxEnd });
+      }
+    });
+    dayAnchors.sort((a, b) => a.idx - b.idx);
+  }
 
   let extractedCount = 0;
 
@@ -74,8 +102,8 @@ export function parseMenuOcr(ocrData, fallbackMenu) {
         : 120;
 
     const rowBounds = dayAnchors.map((row, idx) => {
-      const minY = idx === 0 ? Math.max(headerBottomY, row.y - avgRowHeight * 0.55) : (dayAnchors[idx - 1].y + row.y) / 2;
-      const maxY = idx === dayAnchors.length - 1 ? row.y + avgRowHeight * 0.6 : (row.y + dayAnchors[idx + 1].y) / 2;
+      const minY = idx === 0 ? Math.max(headerBottomY, row.y - avgRowHeight * 0.5) : (dayAnchors[idx - 1].y + row.y) / 2;
+      const maxY = idx === dayAnchors.length - 1 ? row.y + avgRowHeight * 0.48 : (row.y + dayAnchors[idx + 1].y) / 2;
       return { day: row.day, minY, maxY };
     });
 
@@ -108,8 +136,9 @@ export function parseMenuOcr(ocrData, fallbackMenu) {
           line.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
           const dishName = cleanDishName(line.words.map(w => w.text).join(" "));
           if (
-            dishName.length >= 2 &&
-            !/^(breakfast|lunch|evening|snacks?|dinner|verified|food|commity|dean|galgotias|sodexo)$/i.test(dishName)
+            dishName.length >= 3 &&
+            /[a-zA-Z]{2,}/.test(dishName) &&
+            !/^(EE|LT|TT|FE|AD|SS|NN|OO|breakfast|lunch|wnch|evening|snacks?|dinner|verified|food|commity|dean|galgotias|sodexo|authorized|signatory|greater|noida)$/i.test(dishName)
           ) {
             parsed[rb.day][cb.key].push({
               id: `${rb.day}-${cb.key}-${Date.now()}-${parsed[rb.day][cb.key].length}`,
