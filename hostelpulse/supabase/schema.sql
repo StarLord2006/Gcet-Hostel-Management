@@ -79,6 +79,13 @@ create table if not exists app_upvotes (
   created_at timestamptz default now()
 );
 
+-- 9. App Config (dynamic menu, hostel access code, etc.)
+create table if not exists app_config (
+  key text primary key,
+  value jsonb not null,
+  updated_at timestamptz default now()
+);
+
 -- Enable Row Level Security (RLS) with open anonymous policies for hostel students
 alter table dish_ratings enable row level security;
 alter table dish_suggestions enable row level security;
@@ -88,6 +95,7 @@ alter table notices enable row level security;
 alter table lost_found enable row level security;
 alter table app_reviews enable row level security;
 alter table app_upvotes enable row level security;
+alter table app_config enable row level security;
 
 create policy "Public read/write dish_ratings" on dish_ratings for all using (true) with check (true);
 create policy "Public read/write dish_suggestions" on dish_suggestions for all using (true) with check (true);
@@ -97,9 +105,10 @@ create policy "Public read/write notices" on notices for all using (true) with c
 create policy "Public read/write lost_found" on lost_found for all using (true) with check (true);
 create policy "Public read/write app_reviews" on app_reviews for all using (true) with check (true);
 create policy "Public read/write app_upvotes" on app_upvotes for all using (true) with check (true);
+create policy "Public read/write app_config" on app_config for all using (true) with check (true);
 
 -- Enable Realtime for live updates across all students
-alter publication supabase_realtime add table dish_ratings, dish_suggestions, complaints, ngl_messages, notices, lost_found, app_reviews, app_upvotes;
+alter publication supabase_realtime add table dish_ratings, dish_suggestions, complaints, ngl_messages, notices, lost_found, app_reviews, app_upvotes, app_config;
 
 -- Storage bucket for uploaded photos
 insert into storage.buckets (id, name, public) values ('hostel-photos', 'hostel-photos', true)

@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from "react";
-import { WEEKLY_MENU, ALL_DISHES } from "../data/menuData";
+import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
+import { WEEKLY_MENU } from "../data/menuData";
 import { supabase, isCloudEnabled } from "../lib/supabase";
 
 const DataContext = createContext();
@@ -42,6 +42,14 @@ function formatTime(iso) {
 export function DataProvider({ children }) {
   const deviceId = getDeviceId();
 
+  const [weeklyMenu, setWeeklyMenu] = useState(() => load("hp_v2_weekly_menu", WEEKLY_MENU));
+  const [accessCode, setAccessCode] = useState(() => localStorage.getItem("hp_v2_access_code") || "hostel2024");
+
+  const allDishes = useMemo(
+    () => Object.values(weeklyMenu).flatMap(dayObj => Object.values(dayObj).flat()),
+    [weeklyMenu]
+  );
+
   const [complaints, setComplaints] = useState(() => (isCloudEnabled ? [] : load("hp_v2_complaints", [])));
   const [dishSuggestions, setDishSuggestions] = useState(() => (isCloudEnabled ? [] : load("hp_v2_suggestions", [])));
   const [nglMessages, setNglMessages] = useState(() => (isCloudEnabled ? [] : load("hp_v2_ngl", [])));
@@ -55,7 +63,8 @@ export function DataProvider({ children }) {
   const [myVotes, setMyVotes] = useState(() => load("hp_v2_votes", {}));
   const [mySuggestionVotes, setMySuggestionVotes] = useState(() => load("hp_v2_sug_votes", {}));
 
-  // LocalStorage sync only when cloud is not enabled
+  useEffect(() => { save("hp_v2_weekly_menu", weeklyMenu); }, [weeklyMenu]);
+  useEffect(() => { localStorage.setItem("hp_v2_access_code", accessCode); }, [accessCode]);
   useEffect(() => { if (!isCloudEnabled) save("hp_v2_complaints", complaints); }, [complaints]);
   useEffect(() => { if (!isCloudEnabled) save("hp_v2_suggestions", dishSuggestions); }, [dishSuggestions]);
   useEffect(() => { if (!isCloudEnabled) save("hp_v2_ngl", nglMessages); }, [nglMessages]);
@@ -80,6 +89,7 @@ export function DataProvider({ children }) {
       { data: lfData },
       { data: revData },
       { data: upData },
+      { data: cfgData },
     ] = await Promise.all([
       supabase.from("dish_ratings").select("*"),
       supabase.from("dish_suggestions").select("*").order("votes", { ascending: false }),
@@ -89,6 +99,7 @@ export function DataProvider({ children }) {
       supabase.from("lost_found").select("*").order("created_at", { ascending: false }),
       supabase.from("app_reviews").select("*").order("created_at", { ascending: false }),
       supabase.from("app_upvotes").select("device_id"),
+      supabase.from("app_config").select("*"),
     ]);
 
     if (drData) {
@@ -120,6 +131,12 @@ export function DataProvider({ children }) {
       setAppUpvoteCount(upData.length);
       setHasUpvotedApp(upData.some(u => u.device_id === deviceId));
     }
+    if (cfgData) {
+      const menuCfg = cfgData.find(r => r.key === "weekly_menu");
+      if (menuCfg?.value) setWeeklyMenu(menuCfg.value);
+      const codeCfg = cfgData.find(r => r.key === "access_code");
+      if (codeCfg?.value) setAccessCode(String(codeCfg.value));
+    }
   }, [deviceId]);
 
   useEffect(() => {
@@ -135,6 +152,15 @@ export function DataProvider({ children }) {
 
     return () => { supabase.removeChannel(channel); };
   }, [fetchAllFromCloud]);
+
+  const saveConfigToCloud = async (key, value) => {
+    if (!supabase) return;
+    try {
+      await supabase.from("app_config").upsert({ key, value, updated_at: new Date().toISOString() });
+    } catch {
+      // ignore if app_config table hasn't been created yet
+    }
+  };
 
   const upsertDishRow = async (dishId, patch) => {
     if (!supabase) return;
@@ -181,9 +207,7 @@ export function DataProvider({ children }) {
   const addDishSuggestion = async (text) => {
     const temp = { id: "sug-" + Date.now(), name: text, votes: 1, time: "Just now" };
     setDishSuggestions(prev => [temp, ...prev]);
-    if (supabase) {
-      await supabase.from("dish_suggestions").insert({ name: text, votes: 1 });
-    }
+    if (supabase) await supabase.from("dish_suggestions").insert({ name: text, votes: 1 });
   };
 
   const voteDishSuggestion = async (id) => {
@@ -192,9 +216,7 @@ export function DataProvider({ children }) {
     const target = dishSuggestions.find(s => s.id === id);
     const nextVotes = (target?.votes || 0) + 1;
     setDishSuggestions(prev => prev.map(s => s.id === id ? { ...s, votes: nextVotes } : s));
-    if (supabase) {
-      await supabase.from("dish_suggestions").update({ votes: nextVotes }).eq("id", id);
-    }
+    if (supabase) await supabase.from("dish_suggestions").update({ votes: nextVotes }).eq("id", id);
   };
 
   const addComplaint = async (c) => {
@@ -219,9 +241,7 @@ export function DataProvider({ children }) {
     const target = complaints.find(c => c.id === id);
     const nextVotes = (target?.votes || 0) - prevVote + dir;
     setComplaints(prev => prev.map(c => c.id === id ? { ...c, votes: nextVotes } : c));
-    if (supabase) {
-      await supabase.from("complaints").update({ votes: nextVotes }).eq("id", id);
-    }
+    if (supabase) await supabase.from("complaints").update({ votes: nextVotes }).eq("id", id);
   };
 
   const addNglMessage = async (msg) => {
@@ -241,9 +261,7 @@ export function DataProvider({ children }) {
     const target = nglMessages.find(m => m.id === id);
     const nextReactions = { ...(target?.reactions || {}), [emoji]: ((target?.reactions || {})[emoji] || 0) + 1 };
     setNglMessages(prev => prev.map(m => m.id === id ? { ...m, reactions: nextReactions } : m));
-    if (supabase) {
-      await supabase.from("ngl_messages").update({ reactions: nextReactions }).eq("id", id);
-    }
+    if (supabase) await supabase.from("ngl_messages").update({ reactions: nextReactions }).eq("id", id);
   };
 
   const addNotice = async (notice) => {
@@ -276,9 +294,7 @@ export function DataProvider({ children }) {
 
   const claimLostFoundItem = async (id) => {
     setLostFound(prev => prev.map(i => i.id === id ? { ...i, claimed: true } : i));
-    if (supabase) {
-      await supabase.from("lost_found").update({ claimed: true }).eq("id", id);
-    }
+    if (supabase) await supabase.from("lost_found").update({ claimed: true }).eq("id", id);
   };
 
   const toggleAppUpvote = async () => {
@@ -286,30 +302,112 @@ export function DataProvider({ children }) {
     setHasUpvotedApp(next);
     setAppUpvoteCount(c => Math.max(0, c + (next ? 1 : -1)));
     if (supabase) {
-      if (next) {
-        await supabase.from("app_upvotes").upsert({ device_id: deviceId });
-      } else {
-        await supabase.from("app_upvotes").delete().eq("device_id", deviceId);
-      }
+      if (next) await supabase.from("app_upvotes").upsert({ device_id: deviceId });
+      else await supabase.from("app_upvotes").delete().eq("device_id", deviceId);
     }
   };
 
   const addAppReview = async (review) => {
     const temp = { ...review, id: "rev-" + Date.now(), time: "Just now" };
     setAppReviews(prev => [temp, ...prev]);
-    if (supabase) {
-      await supabase.from("app_reviews").insert({
-        rating: review.rating,
-        text: review.text,
-      });
-    }
+    if (supabase) await supabase.from("app_reviews").insert({ rating: review.rating, text: review.text });
+  };
+
+  // ==================== ADMIN POWERS ====================
+  const addMenuDish = async (day, meal, name) => {
+    const newDish = { id: `${day}-${meal}-${Date.now()}`, name: name.trim(), day, meal };
+    const nextMenu = {
+      ...weeklyMenu,
+      [day]: { ...weeklyMenu[day], [meal]: [...(weeklyMenu[day]?.[meal] || []), newDish] },
+    };
+    setWeeklyMenu(nextMenu);
+    await saveConfigToCloud("weekly_menu", nextMenu);
+  };
+
+  const updateMenuDish = async (day, meal, dishId, newName) => {
+    const nextMenu = {
+      ...weeklyMenu,
+      [day]: {
+        ...weeklyMenu[day],
+        [meal]: (weeklyMenu[day]?.[meal] || []).map(d => d.id === dishId ? { ...d, name: newName.trim() } : d),
+      },
+    };
+    setWeeklyMenu(nextMenu);
+    await saveConfigToCloud("weekly_menu", nextMenu);
+  };
+
+  const deleteMenuDish = async (day, meal, dishId) => {
+    const nextMenu = {
+      ...weeklyMenu,
+      [day]: {
+        ...weeklyMenu[day],
+        [meal]: (weeklyMenu[day]?.[meal] || []).filter(d => d.id !== dishId),
+      },
+    };
+    setWeeklyMenu(nextMenu);
+    await saveConfigToCloud("weekly_menu", nextMenu);
+  };
+
+  const resetMenuToDefault = async () => {
+    setWeeklyMenu(WEEKLY_MENU);
+    await saveConfigToCloud("weekly_menu", WEEKLY_MENU);
+  };
+
+  const deleteNglMessage = async (id) => {
+    setNglMessages(prev => prev.filter(m => m.id !== id));
+    if (supabase) await supabase.from("ngl_messages").delete().eq("id", id);
+  };
+
+  const updateComplaintStatus = async (id, status) => {
+    setComplaints(prev => prev.map(c => c.id === id ? { ...c, status } : c));
+    if (supabase) await supabase.from("complaints").update({ status }).eq("id", id);
+  };
+
+  const deleteComplaint = async (id) => {
+    setComplaints(prev => prev.filter(c => c.id !== id));
+    if (supabase) await supabase.from("complaints").delete().eq("id", id);
+  };
+
+  const deleteNotice = async (id) => {
+    setNotices(prev => prev.filter(n => n.id !== id));
+    if (supabase) await supabase.from("notices").delete().eq("id", id);
+  };
+
+  const deleteLostFoundItem = async (id) => {
+    setLostFound(prev => prev.filter(i => i.id !== id));
+    if (supabase) await supabase.from("lost_found").delete().eq("id", id);
+  };
+
+  const toggleLostFoundClaim = async (id) => {
+    const target = lostFound.find(i => i.id === id);
+    const next = !target?.claimed;
+    setLostFound(prev => prev.map(i => i.id === id ? { ...i, claimed: next } : i));
+    if (supabase) await supabase.from("lost_found").update({ claimed: next }).eq("id", id);
+  };
+
+  const deleteDishSuggestion = async (id) => {
+    setDishSuggestions(prev => prev.filter(s => s.id !== id));
+    if (supabase) await supabase.from("dish_suggestions").delete().eq("id", id);
+  };
+
+  const deleteAppReview = async (id) => {
+    setAppReviews(prev => prev.filter(r => r.id !== id));
+    if (supabase) await supabase.from("app_reviews").delete().eq("id", id);
+  };
+
+  const updateAccessCode = async (newCode) => {
+    const clean = newCode.trim();
+    if (!clean) return;
+    setAccessCode(clean);
+    await saveConfigToCloud("access_code", clean);
   };
 
   return (
     <DataContext.Provider value={{
       isCloudEnabled,
-      weeklyMenu: WEEKLY_MENU,
-      allDishes: ALL_DISHES,
+      weeklyMenu,
+      allDishes,
+      accessCode,
       dishStats,
       rateDish,
       toggleDishTag,
@@ -335,6 +433,20 @@ export function DataProvider({ children }) {
       toggleAppUpvote,
       appReviews,
       addAppReview,
+      // Admin actions
+      addMenuDish,
+      updateMenuDish,
+      deleteMenuDish,
+      resetMenuToDefault,
+      deleteNglMessage,
+      updateComplaintStatus,
+      deleteComplaint,
+      deleteNotice,
+      deleteLostFoundItem,
+      toggleLostFoundClaim,
+      deleteDishSuggestion,
+      deleteAppReview,
+      updateAccessCode,
     }}>
       {children}
     </DataContext.Provider>

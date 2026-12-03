@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const ACCESS_CODE = "hostel2024";
+const DEFAULT_ACCESS_CODE = "hostel2024";
 
 export default function AccessGate({ onAccess }) {
   const [code, setCode] = useState("");
@@ -8,7 +8,8 @@ export default function AccessGate({ onAccess }) {
 
   const submit = (e) => {
     e.preventDefault();
-    if (code.toLowerCase().trim() === ACCESS_CODE) { onAccess(); }
+    const activeCode = (localStorage.getItem("hp_v2_access_code") || DEFAULT_ACCESS_CODE).toLowerCase().trim();
+    if (code.toLowerCase().trim() === activeCode) { onAccess(); }
     else { setError(true); setTimeout(() => setError(false), 2000); }
   };
 

@@ -1,0 +1,399 @@
+import React, { useState } from "react";
+import { useData } from "../context/DataContext";
+import { DAYS, DAY_LABELS } from "../data/menuData";
+
+const ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || "admin123";
+
+const TABS = [
+  { id: "menu", label: "Mess Menu", icon: "restaurant" },
+  { id: "ngl", label: "NGL Chat", icon: "forum" },
+  { id: "complaints", label: "Complaints", icon: "report" },
+  { id: "notices", label: "Noticeboard", icon: "campaign" },
+  { id: "lostfound", label: "Lost & Found", icon: "inventory_2" },
+  { id: "community", label: "Suggestions & Reviews", icon: "rate_review" },
+  { id: "settings", label: "Settings", icon: "settings" },
+];
+
+const MEALS = ["breakfast", "lunch", "snacks", "dinner"];
+
+export default function AdminPanel({ showToast }) {
+  const {
+    isCloudEnabled,
+    weeklyMenu,
+    accessCode,
+    nglMessages,
+    complaints,
+    notices,
+    lostFound,
+    dishSuggestions,
+    appReviews,
+    appUpvoteCount,
+    addMenuDish,
+    updateMenuDish,
+    deleteMenuDish,
+    resetMenuToDefault,
+    deleteNglMessage,
+    updateComplaintStatus,
+    deleteComplaint,
+    addNotice,
+    deleteNotice,
+    deleteLostFoundItem,
+    toggleLostFoundClaim,
+    deleteDishSuggestion,
+    deleteAppReview,
+    updateAccessCode,
+  } = useData();
+
+  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem("hp_admin_ok") === "1");
+  const [pin, setPin] = useState("");
+  const [pinErr, setPinErr] = useState(false);
+
+  const [tab, setTab] = useState("menu");
+  const [selDay, setSelDay] = useState("monday");
+  const [selMeal, setSelMeal] = useState("lunch");
+  const [newDishName, setNewDishName] = useState("");
+  const [editingDishId, setEditingDishId] = useState(null);
+  const [editingDishName, setEditingDishName] = useState("");
+
+  const [newNoticeTitle, setNewNoticeTitle] = useState("");
+  const [newNoticeBody, setNewNoticeBody] = useState("");
+  const [newNoticeTag, setNewNoticeTag] = useState("Important");
+
+  const [newCode, setNewCode] = useState(accessCode);
+
+  const handleUnlock = (e) => {
+    e.preventDefault();
+    if (pin.trim() === ADMIN_PIN) {
+      sessionStorage.setItem("hp_admin_ok", "1");
+      setUnlocked(true);
+      showToast("Admin mode unlocked");
+    } else {
+      setPinErr(true);
+      setTimeout(() => setPinErr(false), 2000);
+    }
+  };
+
+  if (!unlocked) {
+    return (
+      <div style={{ maxWidth: 420, margin: "3rem auto" }}>
+        <div className="card" style={{ textAlign: "center", padding: "2rem" }}>
+          <span className="material-symbols-outlined" style={{ fontSize: 44, color: "var(--primary)" }}>admin_panel_settings</span>
+          <h1 style={{ fontSize: 22, fontWeight: 700, marginTop: "0.75rem" }}>Admin Panel</h1>
+          <p style={{ fontSize: 13, color: "var(--on-surface-variant)", marginTop: 4, marginBottom: "1.25rem" }}>
+            Enter Admin PIN to manage menu, messages, notices, complaints & settings.
+          </p>
+          <form onSubmit={handleUnlock} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+            <input
+              type="password"
+              value={pin}
+              onChange={e => setPin(e.target.value)}
+              placeholder="Admin PIN"
+              autoFocus
+              style={{
+                padding: "0.625rem 0.875rem", borderRadius: "0.5rem", textAlign: "center", fontSize: 16,
+                border: `1px solid ${pinErr ? "var(--error)" : "var(--outline-variant)"}`, background: "var(--surface-low)",
+              }}
+            />
+            <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }}>
+              Unlock Admin Controls
+            </button>
+          </form>
+          {pinErr && <p style={{ color: "var(--error)", fontSize: 12, marginTop: 8 }}>Incorrect PIN</p>}
+          <p style={{ fontSize: 11, color: "var(--outline)", marginTop: "1rem" }}>Default PIN: admin123 (set VITE_ADMIN_PIN in .env to customize)</p>
+        </div>
+      </div>
+    );
+  }
+
+  const currentDishes = weeklyMenu[selDay]?.[selMeal] || [];
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
+      {/* Header */}
+      <div className="card" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "1rem 1.25rem" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+          <span className="material-symbols-outlined" style={{ fontSize: 28, color: "var(--primary)" }}>admin_panel_settings</span>
+          <div>
+            <h1 style={{ fontSize: 20, fontWeight: 700 }}>Admin Control Center</h1>
+            <p style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>
+              Full control over Boys Hostel 1 • Storage: {isCloudEnabled ? "Supabase Cloud" : "Local"}
+            </p>
+          </div>
+        </div>
+        <button
+          className="btn btn-secondary"
+          onClick={() => { sessionStorage.removeItem("hp_admin_ok"); setUnlocked(false); setPin(""); }}
+        >
+          <span className="material-symbols-outlined" style={{ fontSize: 16 }}>lock</span>
+          Lock Admin
+        </button>
+      </div>
+
+      {/* Tabs */}
+      <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+        {TABS.map(t => (
+          <button
+            key={t.id}
+            onClick={() => setTab(t.id)}
+            className={`btn ${tab === t.id ? "btn-primary" : "btn-secondary"}`}
+          >
+            <span className="material-symbols-outlined" style={{ fontSize: 18 }}>{t.icon}</span>
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {/* TAB 1: MENU MANAGER */}
+      {tab === "menu" && (
+        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+            <h2 style={{ fontSize: 18, fontWeight: 600 }}>Edit Weekly Mess Menu</h2>
+            <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { resetMenuToDefault(); showToast("Menu reset to default"); }}>
+              Reset Default Menu
+            </button>
+          </div>
+
+          <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
+            {DAYS.map(d => (
+              <button key={d} onClick={() => setSelDay(d)} className={`btn ${selDay === d ? "btn-primary" : "btn-secondary"}`} style={{ fontSize: 12, padding: "0.375rem 0.75rem" }}>
+                {DAY_LABELS[d]}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: "flex", gap: "0.375rem", flexWrap: "wrap" }}>
+            {MEALS.map(m => (
+              <button key={m} onClick={() => setSelMeal(m)} className={`btn ${selMeal === m ? "btn-primary" : "btn-secondary"}`} style={{ fontSize: 12, padding: "0.375rem 0.75rem" }}>
+                {m.charAt(0).toUpperCase() + m.slice(1)}
+              </button>
+            ))}
+          </div>
+
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!newDishName.trim()) return;
+              addMenuDish(selDay, selMeal, newDishName);
+              setNewDishName("");
+              showToast("Dish added to menu!");
+            }}
+            style={{ display: "flex", gap: "0.5rem" }}
+          >
+            <input
+              type="text"
+              value={newDishName}
+              onChange={e => setNewDishName(e.target.value)}
+              placeholder={`Add new dish to ${DAY_LABELS[selDay]} ${selMeal}...`}
+              style={{ flex: 1, padding: "0.5rem 0.75rem", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", background: "var(--surface-low)", fontSize: 14 }}
+            />
+            <button type="submit" className="btn btn-primary">Add Dish</button>
+          </form>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+            {currentDishes.map(d => (
+              <div key={d.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", padding: "0.625rem 0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                {editingDishId === d.id ? (
+                  <input
+                    type="text"
+                    value={editingDishName}
+                    onChange={e => setEditingDishName(e.target.value)}
+                    style={{ flex: 1, padding: "0.25rem 0.5rem", borderRadius: "0.375rem", border: "1px solid var(--primary)", fontSize: 14 }}
+                  />
+                ) : (
+                  <span style={{ fontSize: 14, fontWeight: 500 }}>{d.name}</span>
+                )}
+                <div style={{ display: "flex", gap: "0.375rem" }}>
+                  {editingDishId === d.id ? (
+                    <button className="btn btn-primary" style={{ padding: "0.25rem 0.625rem", fontSize: 12 }} onClick={() => {
+                      if (editingDishName.trim()) updateMenuDish(selDay, selMeal, d.id, editingDishName);
+                      setEditingDishId(null);
+                      showToast("Dish updated");
+                    }}>Save</button>
+                  ) : (
+                    <button className="btn btn-secondary" style={{ padding: "0.25rem 0.625rem", fontSize: 12 }} onClick={() => {
+                      setEditingDishId(d.id);
+                      setEditingDishName(d.name);
+                    }}>Edit</button>
+                  )}
+                  <button className="btn btn-secondary" style={{ padding: "0.25rem 0.625rem", fontSize: 12, color: "var(--error)" }} onClick={() => {
+                    deleteMenuDish(selDay, selMeal, d.id);
+                    showToast("Dish removed");
+                  }}>Delete</button>
+                </div>
+              </div>
+            ))}
+            {currentDishes.length === 0 && <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No dishes in this meal slot.</p>}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 2: NGL CHAT MODERATION */}
+      {tab === "ngl" && (
+        <div className="card">
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: "1rem" }}>Moderate NGL Chat ({nglMessages.length})</h2>
+          {nglMessages.length === 0 ? <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No NGL messages.</p> : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {nglMessages.map(m => (
+                <div key={m.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                  <div style={{ minWidth: 0 }}>
+                    <strong style={{ fontSize: 13 }}>{m.alias}</strong> <span style={{ fontSize: 11, color: "var(--on-surface-variant)" }}>• {m.time}</span>
+                    <p style={{ fontSize: 13, marginTop: 2 }}>{m.text || "(Photo)"}</p>
+                  </div>
+                  <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNglMessage(m.id); showToast("Message deleted"); }}>
+                    Delete
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 3: COMPLAINTS */}
+      {tab === "complaints" && (
+        <div className="card">
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: "1rem" }}>Manage Complaints ({complaints.length})</h2>
+          {complaints.length === 0 ? <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No complaints yet.</p> : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {complaints.map(c => (
+                <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                  <div style={{ flex: 1, minWidth: 200 }}>
+                    <span className="badge badge-primary">{c.category}</span> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>{c.location}</span>
+                    <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{c.title}</p>
+                  </div>
+                  <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                    <select value={c.status || "seen"} onChange={e => { updateComplaintStatus(c.id, e.target.value); showToast("Status updated"); }}
+                      style={{ padding: "0.375rem 0.5rem", borderRadius: "0.375rem", border: "1px solid var(--outline-variant)", fontSize: 12 }}>
+                      <option value="seen">Seen</option>
+                      <option value="in-progress">In Progress</option>
+                      <option value="resolved">Resolved</option>
+                    </select>
+                    <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteComplaint(c.id); showToast("Complaint deleted"); }}>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 4: NOTICEBOARD */}
+      {tab === "notices" && (
+        <div className="card" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
+          <h2 style={{ fontSize: 18, fontWeight: 600 }}>Manage Noticeboard ({notices.length})</h2>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            if (!newNoticeTitle.trim()) return;
+            addNotice({ tag: newNoticeTag, title: newNoticeTitle.trim(), body: newNoticeBody.trim() });
+            setNewNoticeTitle(""); setNewNoticeBody("");
+            showToast("Official notice posted");
+          }} style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+            <select value={newNoticeTag} onChange={e => setNewNoticeTag(e.target.value)} style={{ padding: "0.5rem", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", fontSize: 13 }}>
+              <option value="Important">Important</option>
+              <option value="Secret Inspection">Secret Inspection</option>
+              <option value="Gym Open / Closed">Gym Open / Closed</option>
+            </select>
+            <input type="text" placeholder="Notice title..." value={newNoticeTitle} onChange={e => setNewNoticeTitle(e.target.value)}
+              style={{ flex: 1, minWidth: 180, padding: "0.5rem 0.75rem", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", fontSize: 14 }} />
+            <input type="text" placeholder="Details (optional)..." value={newNoticeBody} onChange={e => setNewNoticeBody(e.target.value)}
+              style={{ flex: 1, minWidth: 180, padding: "0.5rem 0.75rem", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", fontSize: 14 }} />
+            <button type="submit" className="btn btn-primary">Post</button>
+          </form>
+          {notices.map(n => (
+            <div key={n.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+              <div>
+                <span className="badge badge-primary">{n.tag}</span>
+                <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{n.title}</p>
+              </div>
+              <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNotice(n.id); showToast("Notice deleted"); }}>
+                Delete
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* TAB 5: LOST & FOUND */}
+      {tab === "lostfound" && (
+        <div className="card">
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: "1rem" }}>Manage Lost & Found ({lostFound.length})</h2>
+          {lostFound.length === 0 ? <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No items.</p> : (
+            <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+              {lostFound.map(i => (
+                <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                  <div>
+                    <span className={`badge ${i.type === "Lost" ? "badge-error" : "badge-secondary"}`}>{i.type}</span>{" "}
+                    <strong style={{ fontSize: 14 }}>{i.name}</strong> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>• {i.loc}</span>
+                  </div>
+                  <div style={{ display: "flex", gap: "0.5rem" }}>
+                    <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { toggleLostFoundClaim(i.id); showToast("Claim status toggled"); }}>
+                      {i.claimed ? "Mark Unclaimed" : "Mark Claimed"}
+                    </button>
+                    <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteLostFoundItem(i.id); showToast("Item deleted"); }}>
+                      Delete
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* TAB 6: SUGGESTIONS & REVIEWS */}
+      {tab === "community" && (
+        <div className="grid-2">
+          <div className="card">
+            <h2 style={{ fontSize: 17, fontWeight: 600, marginBottom: "0.75rem" }}>Dish Suggestions ({dishSuggestions.length})</h2>
+            {dishSuggestions.map(s => (
+              <div key={s.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)", marginBottom: 6 }}>
+                <span style={{ fontSize: 14 }}>{s.name} ({s.votes} votes)</span>
+                <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteDishSuggestion(s.id); showToast("Suggestion removed"); }}>Delete</button>
+              </div>
+            ))}
+            {dishSuggestions.length === 0 && <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No suggestions.</p>}
+          </div>
+
+          <div className="card">
+            <h2 style={{ fontSize: 17, fontWeight: 600, marginBottom: "0.75rem" }}>App Reviews ({appReviews.length}) • {appUpvoteCount} App Upvotes</h2>
+            {appReviews.map(r => (
+              <div key={r.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.5rem 0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)", marginBottom: 6 }}>
+                <div>
+                  <span style={{ color: "var(--tertiary)", fontSize: 12 }}>{"★".repeat(r.rating)}</span>
+                  <p style={{ fontSize: 13 }}>{r.text}</p>
+                </div>
+                <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteAppReview(r.id); showToast("Review removed"); }}>Delete</button>
+              </div>
+            ))}
+            {appReviews.length === 0 && <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No reviews.</p>}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 7: SETTINGS */}
+      {tab === "settings" && (
+        <div className="card" style={{ maxWidth: 480 }}>
+          <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 4 }}>Hostel Access Code</h2>
+          <p style={{ fontSize: 12, color: "var(--on-surface-variant)", marginBottom: "1rem" }}>
+            Students must enter this code on the login gate to access Boys Hostel 1.
+          </p>
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            updateAccessCode(newCode);
+            showToast(`Access code updated to "${newCode.trim()}"`);
+          }} style={{ display: "flex", gap: "0.5rem" }}>
+            <input
+              type="text"
+              value={newCode}
+              onChange={e => setNewCode(e.target.value)}
+              style={{ flex: 1, padding: "0.5rem 0.75rem", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", background: "var(--surface-low)", fontSize: 14 }}
+            />
+            <button type="submit" className="btn btn-primary">Save Code</button>
+          </form>
+        </div>
+      )}
+    </div>
+  );
+}

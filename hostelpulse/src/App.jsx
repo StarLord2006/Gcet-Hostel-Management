@@ -7,6 +7,7 @@ import ComplaintsNGL from "./pages/ComplaintsNGL";
 import Noticeboard from "./pages/Noticeboard";
 import LostFound from "./pages/LostFound";
 import AppFeedback from "./pages/AppFeedback";
+import AdminPanel from "./pages/AdminPanel";
 import AccessGate from "./components/AccessGate";
 import Toast from "./components/Toast";
 import { DataProvider } from "./context/DataContext";
@@ -38,6 +39,7 @@ export default function App() {
     notices: <Noticeboard showToast={showToast} search={search} />,
     lostfound: <LostFound showToast={showToast} search={search} />,
     feedback: <AppFeedback showToast={showToast} />,
+    admin: <AdminPanel showToast={showToast} />,
   };
 
   return (

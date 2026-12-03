@@ -1,0 +1,563 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary-fixed-dim":"#b4c5ff","on-tertiary-fixed":"#2a1700","on-surface":"#191c1e","surface-container-highest":"#e0e3e5","inverse-on-surface":"#eff1f3","surface-container":"#eceef0","tertiary-fixed":"#ffddb8","surface":"#f7f9fb","on-error":"#ffffff","tertiary-fixed-dim":"#ffb95f","on-primary-fixed-variant":"#003ea8","outline-variant":"#c3c6d7","surface-bright":"#f7f9fb","surface-dim":"#d8dadc","primary-container":"#2563eb","on-error-container":"#93000a","primary":"#004ac6","inverse-surface":"#2d3133","primary-fixed":"#dbe1ff","on-tertiary-container":"#ffeedd","surface-container-lowest":"#ffffff","error-container":"#ffdad6","on-primary":"#ffffff","surface-variant":"#e0e3e5","surface-tint":"#0053db","on-secondary-fixed":"#002113","on-tertiary":"#ffffff","on-secondary-fixed-variant":"#005236","secondary-container":"#6cf8bb","secondary":"#006c49","secondary-fixed":"#6ffbbe","on-background":"#191c1e","on-primary-container":"#eeefff","background":"#f7f9fb","on-secondary-container":"#00714d","surface-container-low":"#f2f4f6","on-primary-fixed":"#00174b","on-tertiary-fixed-variant":"#653e00","inverse-primary":"#b4c5ff","on-surface-variant":"#434655","secondary-fixed-dim":"#4edea3","error":"#ba1a1a","tertiary-container":"#996100","tertiary":"#784b00","surface-container-high":"#e6e8ea","on-secondary":"#ffffff","outline":"#737686"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-lg":"1.5rem","gutter":"1.5rem","margin":"2rem","space-sm":"0.5rem","space-xs":"0.25rem","space-md":"1rem","space-xl":"2rem"},"fontFamily":{"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"display-lg-mobile":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"body-lg":["Inter"],"label-md":["Inter"],"label-sm":["Inter"],"title-lg":["Inter"],"display-lg":["Plus Jakarta Sans"],"label-lg":["Inter"],"body-md":["Inter"]},"fontSize":{"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"title-md":["14px",{"lineHeight":"20px","fontWeight":"600"}],"display-lg-mobile":["32px",{"lineHeight":"38px","letterSpacing":"-0.02em","fontWeight":"700"}],"headline-md":["22px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"headline-lg":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.03em","fontWeight":"600"}],"title-lg":["16px",{"lineHeight":"24px","fontWeight":"600"}],"display-lg":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-lg":["13px",{"lineHeight":"18px","fontWeight":"500"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest border-r border-outline-variant z-50 flex flex-col pt-space-lg pb-space-lg"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary">apartment</span><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">HostelPulse</span></div><nav class="flex-1 px-space-md space-y-space-xs" data-active-classes="bg-primary-container text-on-primary-container font-title-md rounded-lg"><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="mess-and-ratings" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">restaurant</span><span>Mess &amp; Ratings</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="complaints-and-ngl-wall" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">forum</span><span>Complaints &amp; NGL Wall</span></a><a class="flex items-center px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="daily-life-and-utilities" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">bolt</span><span>Daily Life &amp; Utilities</span></a><a class="flex items-center justify-between px-space-md py-space-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors font-body-md text-body-md" data-path="student-committee" href="#"><span class="flex items-center"><span class="material-symbols-outlined mr-3 text-[20px]">groups</span><span>Student Committee</span></span><span class="px-space-sm py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-sm text-label-sm">Student Reps</span></a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-lowest/90 backdrop-blur-xl border-b border-outline-variant z-40 px-space-xl flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="HostelPulse Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8Qloq-U0GNwF4e6zbWaAynzj4M5sTRFppFPqw8ndz1ioz6LOhrvlCfzB1cs-Lwzqte50vjiYpfr0wCtTyWAXA45TEYACupL7ybz19O7N3SSEUclYNkoUsIkSOg_oiWz8TghbV2_fgWb2jIArP0lN_2XLY43qMUwyJDCTmmrZ5WVdJiLCWHJsToKM-xMbIGiex3bweWKxudjfdlLvbyiH4pOiltQEkUpb-Sh6MgB8"><span class="font-title-lg text-title-lg text-on-surface">HostelPulse</span><span class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md"><span class="w-2 h-2 rounded-full bg-secondary"></span>Block A • Active</span></div><div class="flex items-center gap-space-md"><div class="relative hidden sm:flex items-center"><span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[18px]">search</span><input class="w-64 pl-9 pr-space-md py-1.5 rounded-lg bg-surface-container-low border border-outline-variant text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary/20" placeholder="Search menus, tickets, notices..." type="text"></div><button aria-label="Notifications" class="relative p-space-sm rounded-full text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkNVdkDZ9GV7R4RfYYr5SHXDiArqk9QbvbZztrBBmxyFnTjXRZzmwhaDQyx-rEcaEDlwSvDlvbsYq5oq0ogfr6AFYZmJfjSOFuuSz-3xMqSGEywOahjDG5thYmk2UQZPYMaIMx-dkFnWS7x2A84K6JL4Xc3VweTQhzBpRr2ncWIdumQxDokAiysVgPl0PW--67Z45TF5Hc_AhzNLEgXPqaE3VU1DobPBB9iiVi4K0"></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-xl py-space-lg"><div class="flex flex-col w-full">
+<!-- Top Summary Bar: Meal RSVP, Food-Waste Reduction & Feedback Streak -->
+<section class="w-full bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col xl:flex-row xl:items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-sm min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">01 / Daily Meal RSVP</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Block A • Student RSVP Headcount for Caterer Prep</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mr-space-sm">Will you eat today?</h2>
+<div class="flex flex-wrap items-center gap-space-sm" id="rsvp-toggles">
+<button class="rsvp-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-full bg-primary text-on-primary transition-all shadow-sm" data-active="true" data-count="312" data-meal="breakfast" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-title-md text-title-md">Breakfast</span>
+<span class="rsvp-count px-space-sm py-0.5 rounded-full bg-on-primary/20 font-label-sm text-label-sm tabular-nums">Block A • Student RSVP Headcount for Caterer Prep</span>
+</button>
+<button class="rsvp-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-full bg-primary text-on-primary transition-all shadow-sm" data-active="true" data-count="428" data-meal="lunch" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-title-md text-title-md">Lunch</span>
+<span class="rsvp-count px-space-sm py-0.5 rounded-full bg-on-primary/20 font-label-sm text-label-sm tabular-nums">Block A • Student RSVP Headcount for Caterer Prep</span>
+</button>
+<button class="rsvp-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high transition-all" data-active="false" data-count="265" data-meal="snacks" type="button">
+<span class="material-symbols-outlined text-[18px]">radio_button_unchecked</span>
+<span class="font-title-md text-title-md">Snacks</span>
+<span class="rsvp-count px-space-sm py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm tabular-nums">Block A • Student RSVP Headcount for Caterer Prep</span>
+</button>
+<button class="rsvp-btn flex items-center gap-space-sm px-space-md py-space-sm rounded-full bg-primary text-on-primary transition-all shadow-sm" data-active="true" data-count="390" data-meal="dinner" type="button">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-title-md text-title-md">Dinner</span>
+<span class="rsvp-count px-space-sm py-0.5 rounded-full bg-on-primary/20 font-label-sm text-label-sm tabular-nums">Block A • Student RSVP Headcount for Caterer Prep</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-md shrink-0">
+<!-- Food-Waste Reduction Status -->
+<div class="flex items-center gap-space-md bg-surface-container-low rounded-xl px-space-md py-space-sm">
+<div class="relative w-11 h-11 flex items-center justify-center shrink-0">
+<svg class="w-11 h-11 -rotate-90" viewBox="0 0 44 44">
+<circle class="text-surface-container-highest" cx="22" cy="22" fill="none" r="18" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary" cx="22" cy="22" fill="none" r="18" stroke="currentColor" stroke-dasharray="113.1" stroke-dashoffset="18.1" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-secondary tabular-nums">84%</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Waste Reduction</span>
+<span class="font-title-md text-title-md text-secondary tabular-nums" id="waste-saved-text">-18.4 kg saved • Accurate hostelite headcount</span>
+</div>
+</div>
+<!-- Student Feedback Streak Badge -->
+<div class="flex items-center gap-space-sm bg-tertiary-fixed text-on-tertiary-fixed rounded-xl px-space-md py-space-sm shadow-sm">
+<span class="material-symbols-outlined text-[24px] text-tertiary" style="font-variation-settings: 'FILL' 1;">local_fire_department</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md">5-day streak</span>
+<span class="font-label-sm text-label-sm text-on-tertiary-fixed-variant">Top 10% rater</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Main 2-Column Layout -->
+<div class="grid grid-cols-12 gap-space-lg mt-space-lg items-start">
+<!-- Left Column: Today's Menu & Live Dish Ratings -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-space-lg">
+<!-- Menu Tabs Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">02 / Today's Menu</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Rate Today's Dishes</h2>
+</div>
+<div class="flex items-center gap-space-xs bg-surface-container-low p-space-xs rounded-xl self-start" id="menu-tabs">
+<button class="menu-tab px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-all" data-tab="breakfast" type="button">Breakfast</button>
+<button class="menu-tab px-space-md py-space-sm rounded-lg font-title-md text-title-md bg-primary text-on-primary shadow-sm transition-all" data-tab="lunch" type="button">Lunch</button>
+<button class="menu-tab px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-all" data-tab="snacks" type="button">Snacks</button>
+<button class="menu-tab px-space-md py-space-sm rounded-lg font-title-md text-title-md text-on-surface-variant hover:text-on-surface transition-all" data-tab="dinner" type="button">Dinner</button>
+</div>
+</div>
+<!-- Dish Cards Container -->
+<div class="flex flex-col gap-space-md" id="dish-cards-container">
+<!-- Lunch Tab (Default Active) -->
+<div class="menu-panel flex flex-col gap-space-md" data-panel="lunch">
+<!-- Dish Card 1 -->
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg transition-all hover:shadow-md">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="A steaming bowl of rich, creamy Paneer Butter Masala garnished with fresh coriander leaves and a swirl of cream, served in a traditional copper-lined bowl on a clean white university mess tray, warm natural daylight, appetizing food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVy-ieKwgsS3pQ4eZ5A4OibJURCZOoB4PoLWs2GoqG7nFc-k1jFrYspulW8M4ebZ8Z-FaoxiI9HglfoHibjUI0YCM7QCVqCByOBFNMUa2Bftyn0M2cJMFi6u6cezM1FMWjstd2DrqGUR7bRxraU21xoy4WRmEay3ux7ya-Va7BQ2Syk3nmKs_B3MAXFz2Wm5d9OTeoiUQBqomoQuZshknpjhjjHAf1ri1GiuATMO8">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Veg Main</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">340 kcal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Paneer Butter Masala</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">4.8</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">(142)</span>
+</div>
+</div>
+<!-- Interactive 1-5 Star Rating -->
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<!-- Quick Feedback Tag Chips -->
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-md text-label-md transition-colors" data-selected="true" type="button">Great!</button>
+</div>
+</div>
+</article>
+<!-- Dish Card 2 -->
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg transition-all hover:shadow-md">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="Freshly steamed long-grain Jeera Rice tempered with roasted cumin seeds and whole spices, served alongside yellow Dal Tadka in a clean stainless steel hostel mess plate, bright natural lighting, crisp overhead food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuANN7zlOGJEBIloTgO-Ck2mRcrHjjgNj39ieq5_n8IZ1o_GOZoSJ45H9Wp07BhB-Ak2unc19whVg8BrfvHnORscJM0TKZ_7oyAXPWt4KPwOcJgZlCzY91XaBZj3LepGzMLjc0b5MLRDOJMV1-ByIWpp1PTdz4DcGOF4I3VayePZwCvZPWdtyEfrEsqPCtGtMuEu_X0r7r85VU_sInBCQ_xUnyG80vIDo_jso6oUf2A">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Staple</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">280 kcal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Jeera Rice &amp; Dal Tadka</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">4.2</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">(118)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Great!</button>
+</div>
+</div>
+</article>
+<!-- Dish Card 3 -->
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg transition-all hover:shadow-md">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="A serving of Lauki Sabzi cooked with diced bottle gourd, mild turmeric, and cumin in a light gravy, presented in a clean white cafeteria bowl, soft natural daylight, realistic documentary food style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ-ut4Fx91qeWGmh8P1TKaz8ol113BlWADSKCFpPUIPUog_pDi5fGsBhEYntDDERVpM7IG2Tq9-L3GR3VGMK6-9m_CMtVSf5unpBrhKCsIc91q8BVzxUMucQIOjdJzZ6l0U97Asv0z3uVUYQwH484Z4W0YgXuV3bwIhTdCevZojiXHXLR8zToUcQRTZYR_kEa5rb6_5Hx_AJRvf_bWq8mQaYJDQir-7ly1C-osY5M">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">Side Dish</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">145 kcal</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Lauki Sabzi</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-error-container text-on-error-container shrink-0">
+<span class="material-symbols-outlined text-[16px] text-error" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">2.1</span>
+<span class="font-label-sm text-label-sm">(94)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-error-container/60 text-on-error-container font-label-md text-label-md transition-colors" data-selected="true" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container-high font-label-md text-label-md transition-colors" type="button">Great!</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Breakfast Tab (Hidden by default) -->
+<div class="menu-panel hidden flex flex-col gap-space-md" data-panel="breakfast">
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="Golden crispy Masala Dosa folded neatly on a clean plate with coconut chutney and steaming sambar in small bowls, bright morning sunlight, appetizing South Indian breakfast photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHdRev5M06aTGRSP1JzK6hm1Y7Gy3hofEkpygLaNu8EM3jTpxAobi7q5DdX71XJ-IVtw7KN6iWjHZUL9p_L3ASIypQZ33DQasY9Dk4Oq01yQxU1BISO2bvNAbNQEFNh4aTbELG2mDjO0wXFsH8oJFtrAF_MDc7nqfi4KyJx6T8Oqd6A-JcoemzQxy3Yxg2gtRFpQUoFHPkQ_c__Z0R63wSvrdburtTOEJdzGAOtaE">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Breakfast Special</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Masala Dosa &amp; Sambar</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">4.6</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">(210)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-md text-label-md" data-selected="true" type="button">Great!</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Snacks Tab (Hidden by default) -->
+<div class="menu-panel hidden flex flex-col gap-space-md" data-panel="snacks">
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="Two crisp golden-brown Aloo Samosas served with vibrant green mint chutney and sweet tamarind sauce on a white ceramic plate, warm afternoon light, appetizing Indian street snack photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlZf2KcCuW1Q4eJ-ySi5M_CAqfoD9MAXftaw7UuHQaWhYErHuSV91ms8BTRtQQ8jbaOM3uo7KJt03N5sdXGbZdukSBDtipFhjUHuXOIDgiCdP8ZUhe_DJcsIqTR9Wzw72NlzKHC1oe-UuwtE-yUphPEVBE6Lgp6YNO3a_dEewDIf3kDVBXgMlUlmMS5-fSQxlxnquf50Xj1yOjhUnObF1WwcL4HNrTapbi2kvzTtA">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<span class="px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Evening Snack</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Punjabi Samosa &amp; Masala Chai</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">4.5</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">(184)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Great!</button>
+</div>
+</div>
+</article>
+</div>
+<!-- Dinner Tab (Hidden by default) -->
+<div class="menu-panel hidden flex flex-col gap-space-md" data-panel="dinner">
+<article class="dish-card bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col sm:flex-row gap-space-lg">
+<img class="w-full sm:w-36 h-36 rounded-xl object-cover shrink-0 bg-surface-container" data-alt="Aromatic Veg Biryani cooked with saffron-infused basmati rice, mixed vegetables, and caramelized onions, served with cool cucumber raita, warm evening lighting, rich food photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDH0oCnaycwOuotYtdaKjzHuFhltilbFz242O8MIWfIHxOhoSSpD4iHVfRs6YkQXQ6zwBTVAgsEqDQIcHler2RX_Oxsp2C3C-THprsxA2fWiG7CWPAQIv1eur-K8P2EFTDQoEZUo4cTy3srWfAnwWpCz4FqQkLZ9IJQYZ3U3D969NKaEi2PdSy37cr_-iyKwt3rSCcIbEdTE0XPBb5OXOhnydt5bWL-YFtWLSf_f-E">
+<div class="flex-1 flex flex-col justify-between gap-space-md min-w-0">
+<div class="flex items-start justify-between gap-space-md">
+<div class="min-w-0">
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Dinner Special</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs truncate">Hyderabadi Veg Biryani &amp; Raita</h3>
+</div>
+<div class="flex items-center gap-1 px-space-sm py-space-xs rounded-full bg-primary-fixed text-on-primary-fixed shrink-0">
+<span class="material-symbols-outlined text-[16px] text-primary" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="avg-score font-title-md text-title-md tabular-nums">4.4</span>
+<span class="font-label-sm text-label-sm text-on-primary-fixed-variant">(156)</span>
+</div>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-sm">
+<div class="star-rating flex items-center gap-1" data-rating="0">
+<span class="font-label-md text-label-md text-on-surface-variant mr-space-xs">Your rating:</span>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="1" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="2" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="3" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="4" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+<button class="star-btn text-outline-variant hover:text-tertiary transition-colors" data-star="5" type="button"><span class="material-symbols-outlined text-[22px]">star</span></button>
+</div>
+<button class="attach-photo-btn flex items-center gap-space-xs px-space-md py-space-xs rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-label-md text-label-md transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">add_a_photo</span>
+<span>Attach Food Photo</span>
+</button>
+</div>
+<div class="flex flex-wrap items-center gap-space-xs">
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too oily</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Too salty</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Undercooked</button>
+<button class="tag-chip px-space-sm py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label-md text-label-md" type="button">Great!</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+</div>
+<!-- Right Column: Wall of Fame/Shame, Weekly Poll, Request-a-Dish -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-space-lg">
+<!-- Mess Wall of Fame / Shame -->
+<section class="flex flex-col gap-space-md">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">03 / Weekly Spotlight</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Mess Wall of Fame &amp; Shame</h2>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2 gap-space-md">
+<!-- Best Dish Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm">Wall of Fame</span>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Paneer Butter Masala</h3>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-secondary tabular-nums">4.8</span>
+<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-auto">312 votes</span>
+</div>
+</div>
+<!-- Worst Dish Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm relative overflow-hidden">
+<div class="flex items-center justify-between">
+<span class="px-space-sm py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">Needs Review</span>
+<span class="material-symbols-outlined text-error text-[20px]" style="font-variation-settings: 'FILL' 1;">thumb_down</span>
+</div>
+<h3 class="font-title-lg text-title-lg text-on-surface">Lauki Sabzi</h3>
+<div class="flex items-baseline gap-space-xs">
+<span class="font-headline-lg text-headline-lg text-error tabular-nums">2.1</span>
+<span class="material-symbols-outlined text-error text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-auto">198 votes</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Weekly Food Poll -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Weekly Food Poll</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Sunday Special Showdown</h3>
+</div>
+<span class="px-space-sm py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm tabular-nums" id="poll-total-votes">642 votes</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="weekly-poll">
+<button class="poll-option w-full text-left bg-surface-container-low hover:bg-surface-container-high rounded-xl p-space-md transition-all relative overflow-hidden" data-option="chole" type="button">
+<div class="poll-bar absolute inset-y-0 left-0 bg-primary/15 transition-all duration-500" style="width: 62%;"></div>
+<div class="relative flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Chole Bhature</span>
+<span class="poll-pct font-title-md text-title-md text-primary tabular-nums">62%</span>
+</div>
+</button>
+<button class="poll-option w-full text-left bg-surface-container-low hover:bg-surface-container-high rounded-xl p-space-md transition-all relative overflow-hidden" data-option="rajma" type="button">
+<div class="poll-bar absolute inset-y-0 left-0 bg-secondary/15 transition-all duration-500" style="width: 38%;"></div>
+<div class="relative flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Rajma Chawal</span>
+<span class="poll-pct font-title-md text-title-md text-secondary tabular-nums">38%</span>
+</div>
+</button>
+</div><p class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[16px] text-primary">how_to_vote</span><span>Decided by hostelites • Winner lock-in on Thursday midnight</span></p>
+</section>
+<!-- Request-a-Dish Voting List -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary">Next Week's Menu</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-space-xs">Request-a-Dish</h3>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant">Top 2 added</span>
+</div>
+<div class="flex flex-col gap-space-sm" id="request-list"><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low"><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface truncate">Aloo Paratha &amp; Curd</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requested by Rahul K.</span></div><button class="upvote-btn flex items-center gap-1 px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary shadow-sm transition-all shrink-0" data-voted="false" data-votes="89" type="button"><span class="material-symbols-outlined text-[16px]">arrow_upward</span><span class="upvote-count font-label-md text-label-md tabular-nums">89</span></button></div><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low"><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface truncate">Punjabi Kadhi Pakora</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requested by Sneha M.</span></div><button class="upvote-btn flex items-center gap-1 px-space-md py-space-xs rounded-full bg-primary text-on-primary shadow-sm transition-all shrink-0" data-voted="true" data-votes="74" type="button"><span class="material-symbols-outlined text-[16px]">arrow_upward</span><span class="upvote-count font-label-md text-label-md tabular-nums">74</span></button></div><div class="flex items-center justify-between p-space-sm rounded-xl bg-surface-container-low"><div class="flex flex-col min-w-0"><span class="font-title-md text-title-md text-on-surface truncate">Pav Bhaji</span><span class="font-label-sm text-label-sm text-on-surface-variant">Requested by Arjun V.</span></div><button class="upvote-btn flex items-center gap-1 px-space-md py-space-xs rounded-full bg-surface-container-lowest text-on-surface hover:bg-primary hover:text-on-primary shadow-sm transition-all shrink-0" data-voted="false" data-votes="61" type="button"><span class="material-symbols-outlined text-[16px]">arrow_upward</span><span class="upvote-count font-label-md text-label-md tabular-nums">61</span></button></div><div class="p-space-sm rounded-lg bg-surface-container-low/70 border border-outline-variant flex items-center gap-space-xs"><span class="material-symbols-outlined text-[18px] text-primary shrink-0">assignment_turned_in</span><span class="font-label-sm text-label-sm text-on-surface-variant">Ranked by students, submitted directly to mess cooks/vendor on Fridays</span></div></div>
+</section>
+</div>
+</div>
+</div>
+<script>
+  (function () {
+    // 1. Meal RSVP Toggles
+    const rsvpButtons = document.querySelectorAll('.rsvp-btn');
+    rsvpButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isActive = btn.getAttribute('data-active') === 'true';
+        let count = parseInt(btn.getAttribute('data-count'), 10);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        const countEl = btn.querySelector('.rsvp-count');
+
+        if (isActive) {
+          btn.setAttribute('data-active', 'false');
+          count -= 1;
+          btn.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          btn.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+          icon.textContent = 'radio_button_unchecked';
+          icon.style.fontVariationSettings = "'FILL' 0";
+          countEl.classList.remove('bg-on-primary/20');
+          countEl.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+        } else {
+          btn.setAttribute('data-active', 'true');
+          count += 1;
+          btn.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          icon.textContent = 'check_circle';
+          icon.style.fontVariationSettings = "'FILL' 1";
+          countEl.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+          countEl.classList.add('bg-on-primary/20');
+        }
+        btn.setAttribute('data-count', count);
+        countEl.textContent = count;
+      });
+    });
+
+    // 2. Menu Tabs
+    const menuTabs = document.querySelectorAll('.menu-tab');
+    const menuPanels = document.querySelectorAll('.menu-panel');
+    menuTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+        menuTabs.forEach(t => {
+          t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          t.classList.add('text-on-surface-variant');
+        });
+        tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        tab.classList.remove('text-on-surface-variant');
+
+        menuPanels.forEach(panel => {
+          if (panel.getAttribute('data-panel') === target) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 3. Interactive 1-5 Star Rating
+    document.querySelectorAll('.star-rating').forEach(group => {
+      const stars = group.querySelectorAll('.star-btn');
+      stars.forEach(star => {
+        star.addEventListener('click', () => {
+          const val = parseInt(star.getAttribute('data-star'), 10);
+          group.setAttribute('data-rating', val);
+          stars.forEach(s => {
+            const sVal = parseInt(s.getAttribute('data-star'), 10);
+            const icon = s.querySelector('.material-symbols-outlined');
+            if (sVal <= val) {
+              s.classList.remove('text-outline-variant');
+              s.classList.add('text-tertiary');
+              icon.style.fontVariationSettings = "'FILL' 1";
+            } else {
+              s.classList.remove('text-tertiary');
+              s.classList.add('text-outline-variant');
+              icon.style.fontVariationSettings = "'FILL' 0";
+            }
+          });
+        });
+      });
+    });
+
+    // 4. Quick Feedback Tag Chips
+    document.querySelectorAll('.tag-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        const selected = chip.getAttribute('data-selected') === 'true';
+        if (selected) {
+          chip.setAttribute('data-selected', 'false');
+          chip.classList.remove('bg-primary-fixed', 'text-on-primary-fixed', 'bg-secondary-container/50', 'text-on-secondary-container', 'bg-error-container/60', 'text-on-error-container');
+          chip.classList.add('bg-surface-container-low', 'text-on-surface-variant');
+        } else {
+          chip.setAttribute('data-selected', 'true');
+          chip.classList.remove('bg-surface-container-low', 'text-on-surface-variant');
+          chip.classList.add('bg-primary-fixed', 'text-on-primary-fixed');
+        }
+      });
+    });
+
+    // 5. Attach Food Photo Button Feedback
+    document.querySelectorAll('.attach-photo-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const label = btn.querySelector('span:last-child');
+        label.textContent = 'Photo Attached';
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+        btn.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      });
+    });
+
+    // 6. Weekly Food Poll
+    let choleVotes = 398;
+    let rajmaVotes = 244;
+    const pollOptions = document.querySelectorAll('.poll-option');
+    const totalVotesEl = document.getElementById('poll-total-votes');
+    pollOptions.forEach(opt => {
+      opt.addEventListener('click', () => {
+        const choice = opt.getAttribute('data-option');
+        if (choice === 'chole') choleVotes += 1;
+        else rajmaVotes += 1;
+        const total = choleVotes + rajmaVotes;
+        const cholePct = Math.round((choleVotes / total) * 100);
+        const rajmaPct = 100 - cholePct;
+
+        totalVotesEl.textContent = total + ' votes';
+        pollOptions.forEach(o => {
+          const bar = o.querySelector('.poll-bar');
+          const pct = o.querySelector('.poll-pct');
+          if (o.getAttribute('data-option') === 'chole') {
+            bar.style.width = cholePct + '%';
+            pct.textContent = cholePct + '%';
+          } else {
+            bar.style.width = rajmaPct + '%';
+            pct.textContent = rajmaPct + '%';
+          }
+        });
+      });
+    });
+
+    // 7. Request-a-Dish Upvote
+    document.querySelectorAll('.upvote-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const voted = btn.getAttribute('data-voted') === 'true';
+        let votes = parseInt(btn.getAttribute('data-votes'), 10);
+        const countEl = btn.querySelector('.upvote-count');
+        if (voted) {
+          btn.setAttribute('data-voted', 'false');
+          votes -= 1;
+          btn.classList.remove('bg-primary', 'text-on-primary');
+          btn.classList.add('bg-surface-container-lowest', 'text-on-surface');
+        } else {
+          btn.setAttribute('data-voted', 'true');
+          votes += 1;
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+          btn.classList.add('bg-primary', 'text-on-primary');
+        }
+        btn.setAttribute('data-votes', votes);
+        countEl.textContent = votes;
+      });
+    });
+  })();
+</script></main></div>
+
+</body></html>
