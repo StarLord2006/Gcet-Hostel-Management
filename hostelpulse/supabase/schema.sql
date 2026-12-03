@@ -112,15 +112,43 @@ drop policy if exists "Public read/write app_reviews" on app_reviews;
 drop policy if exists "Public read/write app_upvotes" on app_upvotes;
 drop policy if exists "Public read/write app_config" on app_config;
 
-create policy "Public read/write dish_ratings" on dish_ratings for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write dish_suggestions" on dish_suggestions for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write complaints" on complaints for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write ngl_messages" on ngl_messages for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write notices" on notices for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write lost_found" on lost_found for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write app_reviews" on app_reviews for all to anon, authenticated using (true) with check (true);
+create policy "Public read/write dish_ratings" on dish_ratings for select to anon, authenticated using (true);
+create policy "Public insert/update dish_ratings" on dish_ratings for insert to anon, authenticated with check (true);
+create policy "Public update dish_ratings" on dish_ratings for update to anon, authenticated using (true) with check (true);
+create policy "Admin delete dish_ratings" on dish_ratings for delete to authenticated using (true);
+
+create policy "Public read dish_suggestions" on dish_suggestions for select to anon, authenticated using (true);
+create policy "Public insert/update dish_suggestions" on dish_suggestions for insert to anon, authenticated with check (true);
+create policy "Public update dish_suggestions" on dish_suggestions for update to anon, authenticated using (true) with check (true);
+create policy "Admin delete dish_suggestions" on dish_suggestions for delete to authenticated using (true);
+
+create policy "Public read complaints" on complaints for select to anon, authenticated using (true);
+create policy "Public insert/update complaints" on complaints for insert to anon, authenticated with check (true);
+create policy "Public update complaints" on complaints for update to anon, authenticated using (true) with check (true);
+create policy "Admin delete complaints" on complaints for delete to authenticated using (true);
+
+create policy "Public read ngl_messages" on ngl_messages for select to anon, authenticated using (true);
+create policy "Public insert ngl_messages" on ngl_messages for insert to anon, authenticated with check (true);
+create policy "Public update ngl_messages" on ngl_messages for update to anon, authenticated using (true) with check (true);
+create policy "Admin delete ngl_messages" on ngl_messages for delete to authenticated using (true);
+
+create policy "Public read notices" on notices for select to anon, authenticated using (true);
+create policy "Public insert notices" on notices for insert to anon, authenticated with check (true);
+create policy "Admin delete notices" on notices for delete to authenticated using (true);
+
+create policy "Public read lost_found" on lost_found for select to anon, authenticated using (true);
+create policy "Public insert lost_found" on lost_found for insert to anon, authenticated with check (true);
+create policy "Public update lost_found" on lost_found for update to anon, authenticated using (true) with check (true);
+create policy "Admin delete lost_found" on lost_found for delete to authenticated using (true);
+
+create policy "Public read app_reviews" on app_reviews for select to anon, authenticated using (true);
+create policy "Public insert app_reviews" on app_reviews for insert to anon, authenticated with check (true);
+create policy "Admin delete app_reviews" on app_reviews for delete to authenticated using (true);
+
 create policy "Public read/write app_upvotes" on app_upvotes for all to anon, authenticated using (true) with check (true);
-create policy "Public read/write app_config" on app_config for all to anon, authenticated using (true) with check (true);
+
+create policy "Public read app_config" on app_config for select to anon, authenticated using (true);
+create policy "Admin write app_config" on app_config for all to authenticated using (true) with check (true);
 
 -- Enable Realtime safely (ignore if already added)
 do $$

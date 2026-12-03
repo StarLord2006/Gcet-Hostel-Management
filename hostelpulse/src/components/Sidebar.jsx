@@ -7,7 +7,6 @@ const items = [
   { id: "notices", icon: "campaign", label: "Noticeboard", short: "Notices" },
   { id: "lostfound", icon: "inventory_2", label: "Lost & Found", short: "Lost" },
   { id: "feedback", icon: "rate_review", label: "App Feedback", short: "Review" },
-  { id: "admin", icon: "admin_panel_settings", label: "Admin Panel", short: "Admin" },
 ];
 
 export default function Sidebar({ activePage, setPage }) {

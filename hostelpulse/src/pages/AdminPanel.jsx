@@ -1,12 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useData } from "../context/DataContext";
 import { DAYS, DAY_LABELS } from "../data/menuData";
 import { parseMenuOcr } from "../lib/parseMenuOcr";
 import { extractMenuWithGemini } from "../lib/geminiMenuOcr";
 import { preprocessImageForOcr } from "../lib/preprocessOcr";
 import { checkImageSafety } from "../lib/checkImageSafety";
+import { supabase } from "../lib/supabase";
 
-const ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || "admin123";
+const LOCAL_ADMIN_PIN = import.meta.env.VITE_ADMIN_PIN || "admin123";
 
 const TABS = [
   { id: "menu", label: "Mess Menu", icon: "restaurant" },
@@ -49,9 +50,27 @@ export default function AdminPanel({ showToast }) {
     updateAccessCode,
   } = useData();
 
-  const [unlocked, setUnlocked] = useState(() => sessionStorage.getItem("hp_admin_ok") === "1");
+  const [user, setUser] = useState(null);
+  const [authLoading, setAuthLoading] = useState(Boolean(supabase));
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [pin, setPin] = useState("");
-  const [pinErr, setPinErr] = useState(false);
+  const [authErr, setAuthErr] = useState("");
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user || null);
+      setAuthLoading(false);
+    });
+    const { data: sub } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user || null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  const [unlockedLocal, setUnlockedLocal] = useState(() => !supabase && sessionStorage.getItem("hp_admin_ok") === "1");
+  const isAuthenticated = supabase ? Boolean(user) : unlockedLocal;
 
   const [tab, setTab] = useState("menu");
   const [selDay, setSelDay] = useState("monday");
@@ -110,45 +129,89 @@ export default function AdminPanel({ showToast }) {
     }
   };
 
-  const handleUnlock = (e) => {
+  const handleCloudLogin = async (e) => {
     e.preventDefault();
-    if (pin.trim() === ADMIN_PIN) {
-      sessionStorage.setItem("hp_admin_ok", "1");
-      setUnlocked(true);
-      showToast("Admin mode unlocked");
+    setAuthErr("");
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) {
+      setAuthErr(error.message);
     } else {
-      setPinErr(true);
-      setTimeout(() => setPinErr(false), 2000);
+      showToast("Signed in as Admin");
     }
   };
 
-  if (!unlocked) {
+  const handleLocalUnlock = (e) => {
+    e.preventDefault();
+    if (pin.trim() === LOCAL_ADMIN_PIN) {
+      sessionStorage.setItem("hp_admin_ok", "1");
+      setUnlockedLocal(true);
+      showToast("Admin mode unlocked");
+    } else {
+      setAuthErr("Incorrect PIN");
+    }
+  };
+
+  const handleSignOut = async () => {
+    if (supabase) await supabase.auth.signOut();
+    sessionStorage.removeItem("hp_admin_ok");
+    setUnlockedLocal(false);
+    setPin("");
+  };
+
+  if (authLoading) {
+    return <div className="card" style={{ maxWidth: 420, margin: "3rem auto", textAlign: "center" }}>Checking admin session...</div>;
+  }
+
+  if (!isAuthenticated) {
     return (
       <div style={{ maxWidth: 420, margin: "3rem auto" }}>
         <div className="card" style={{ textAlign: "center", padding: "2rem" }}>
-          <span className="material-symbols-outlined" style={{ fontSize: 44, color: "var(--primary)" }}>admin_panel_settings</span>
-          <h1 style={{ fontSize: 22, fontWeight: 700, marginTop: "0.75rem" }}>Admin Panel</h1>
+          <span className="material-symbols-outlined" style={{ fontSize: 44, color: "var(--primary)" }}>shield_lock</span>
+          <h1 style={{ fontSize: 22, fontWeight: 700, marginTop: "0.75rem" }}>Owner Admin Portal</h1>
           <p style={{ fontSize: 13, color: "var(--on-surface-variant)", marginTop: 4, marginBottom: "1.25rem" }}>
-            Enter Admin PIN to manage menu, messages, notices, complaints & settings.
+            {supabase
+              ? "Sign in with your Supabase Admin email & password."
+              : "Local mode: Enter Admin PIN."}
           </p>
-          <form onSubmit={handleUnlock} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
-            <input
-              type="password"
-              value={pin}
-              onChange={e => setPin(e.target.value)}
-              placeholder="Admin PIN"
-              autoFocus
-              style={{
-                padding: "0.625rem 0.875rem", borderRadius: "0.5rem", textAlign: "center", fontSize: 16,
-                border: `1px solid ${pinErr ? "var(--error)" : "var(--outline-variant)"}`, background: "var(--surface-low)",
-              }}
-            />
-            <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }}>
-              Unlock Admin Controls
-            </button>
-          </form>
-          {pinErr && <p style={{ color: "var(--error)", fontSize: 12, marginTop: 8 }}>Incorrect PIN</p>}
-          <p style={{ fontSize: 11, color: "var(--outline)", marginTop: "1rem" }}>Default PIN: admin123 (set VITE_ADMIN_PIN in .env to customize)</p>
+          {supabase ? (
+            <form onSubmit={handleCloudLogin} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <input
+                type="email"
+                value={email}
+                onChange={e => setEmail(e.target.value)}
+                placeholder="Admin Email"
+                required
+                autoFocus
+                style={{ padding: "0.625rem 0.875rem", borderRadius: "0.5rem", fontSize: 14, border: "1px solid var(--outline-variant)", background: "var(--surface-low)", color: "var(--on-surface)" }}
+              />
+              <input
+                type="password"
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="Password"
+                required
+                style={{ padding: "0.625rem 0.875rem", borderRadius: "0.5rem", fontSize: 14, border: "1px solid var(--outline-variant)", background: "var(--surface-low)", color: "var(--on-surface)" }}
+              />
+              <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }}>
+                Sign In Securely
+              </button>
+            </form>
+          ) : (
+            <form onSubmit={handleLocalUnlock} style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
+              <input
+                type="password"
+                value={pin}
+                onChange={e => setPin(e.target.value)}
+                placeholder="Admin PIN"
+                autoFocus
+                style={{ padding: "0.625rem 0.875rem", borderRadius: "0.5rem", textAlign: "center", fontSize: 16, border: "1px solid var(--outline-variant)", background: "var(--surface-low)" }}
+              />
+              <button type="submit" className="btn btn-primary" style={{ justifyContent: "center" }}>
+                Unlock Admin Controls
+              </button>
+            </form>
+          )}
+          {authErr && <p style={{ color: "var(--error)", fontSize: 12, marginTop: 8 }}>{authErr}</p>}
         </div>
       </div>
     );
@@ -165,16 +228,16 @@ export default function AdminPanel({ showToast }) {
           <div>
             <h1 style={{ fontSize: 20, fontWeight: 700 }}>Admin Control Center</h1>
             <p style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>
-              Full control over Boys Hostel 1 • Storage: {isCloudEnabled ? "Supabase Cloud" : "Local"}
+              Full control over Boys Hostel 1 • {user?.email || (isCloudEnabled ? "Supabase Cloud" : "Local")}
             </p>
           </div>
         </div>
         <button
           className="btn btn-secondary"
-          onClick={() => { sessionStorage.removeItem("hp_admin_ok"); setUnlocked(false); setPin(""); }}
+          onClick={handleSignOut}
         >
           <span className="material-symbols-outlined" style={{ fontSize: 16 }}>lock</span>
-          Lock Admin
+          Sign Out
         </button>
       </div>
 

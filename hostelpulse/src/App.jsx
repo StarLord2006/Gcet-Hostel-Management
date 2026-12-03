@@ -12,21 +12,60 @@ import AccessGate from "./components/AccessGate";
 import Toast from "./components/Toast";
 import { DataProvider } from "./context/DataContext";
 
+const ADMIN_SLUG = (import.meta.env.VITE_ADMIN_PATH || "bh1-owner-9482").replace(/^\/+/, "");
+
+function isSecretAdminRoute() {
+  const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
+  const hash = window.location.hash.replace(/^#\/?/, "");
+  return path === ADMIN_SLUG || hash === ADMIN_SLUG;
+}
+
 export default function App() {
   const [page, setPage] = useState("mess");
   const [hasAccess, setHasAccess] = useState(false);
   const [toast, setToast] = useState(null);
   const [search, setSearch] = useState("");
+  const [isAdminRoute, setIsAdminRoute] = useState(isSecretAdminRoute);
 
   useEffect(() => {
     if (localStorage.getItem("hp_access")) setHasAccess(true);
     if (!localStorage.getItem("hp_device_id")) localStorage.setItem("hp_device_id", crypto.randomUUID());
+
+    const onHashOrPop = () => setIsAdminRoute(isSecretAdminRoute());
+    window.addEventListener("hashchange", onHashOrPop);
+    window.addEventListener("popstate", onHashOrPop);
+    return () => {
+      window.removeEventListener("hashchange", onHashOrPop);
+      window.removeEventListener("popstate", onHashOrPop);
+    };
   }, []);
 
   const showToast = (msg) => {
     setToast(msg);
     setTimeout(() => setToast(null), 3000);
   };
+
+  if (isAdminRoute) {
+    return (
+      <DataProvider>
+        <div className="page-content fade-in" style={{ maxWidth: 1120, margin: "0 auto", paddingTop: "2rem" }}>
+          <div style={{ marginBottom: "1rem" }}>
+            <button
+              className="btn btn-secondary"
+              onClick={() => {
+                window.history.pushState({}, "", "/");
+                setIsAdminRoute(false);
+              }}
+            >
+              ← Back to Boys Hostel 1
+            </button>
+          </div>
+          <AdminPanel showToast={showToast} />
+        </div>
+        {toast && <Toast message={toast} />}
+      </DataProvider>
+    );
+  }
 
   if (!hasAccess) {
     return <AccessGate onAccess={() => { localStorage.setItem("hp_access", "1"); setHasAccess(true); }} />;
@@ -39,7 +78,6 @@ export default function App() {
     notices: <Noticeboard showToast={showToast} search={search} />,
     lostfound: <LostFound showToast={showToast} search={search} />,
     feedback: <AppFeedback showToast={showToast} />,
-    admin: <AdminPanel showToast={showToast} />,
   };
 
   return (
