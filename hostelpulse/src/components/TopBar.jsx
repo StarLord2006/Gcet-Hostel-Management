@@ -1,18 +1,16 @@
 import React, { useState, useEffect } from "react";
-import { useData } from "../context/DataContext";
 
 const THEMES = [
+  { id: "sunset", label: "🌅 Sunset Amber" },
   { id: "light", label: "☀️ Cobalt Light" },
   { id: "dark", label: "🌙 Midnight Dark" },
   { id: "emerald", label: "🌿 Hostel Green" },
-  { id: "sunset", label: "🌅 Sunset Amber" },
   { id: "cyber", label: "⚡ Cyber Neon" },
 ];
 
 export default function TopBar({ search, setSearch, onClearSearch }) {
   const [showNotifs, setShowNotifs] = useState(false);
-  const [theme, setTheme] = useState(() => localStorage.getItem("hp_theme") || "light");
-  const { isCloudEnabled } = useData();
+  const [theme, setTheme] = useState(() => localStorage.getItem("hp_theme") || "sunset");
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -23,10 +21,6 @@ export default function TopBar({ search, setSearch, onClearSearch }) {
     <header className="top-bar" style={{ background: "var(--card)" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
         <span style={{ fontFamily: "Plus Jakarta Sans", fontSize: 16, fontWeight: 600 }}>Boys Hostel 1</span>
-        <span className={`badge ${isCloudEnabled ? "badge-secondary" : "badge-tertiary"}`} title={isCloudEnabled ? "Synced with Supabase Cloud" : "Local-only mode: add VITE_SUPABASE_URL & VITE_SUPABASE_ANON_KEY"}>
-          <span style={{ width: 8, height: 8, borderRadius: "50%", background: isCloudEnabled ? "var(--secondary)" : "var(--tertiary)", display: "inline-block" }}></span>
-          {isCloudEnabled ? "Cloud Live" : "Local Only"}
-        </span>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative", flexWrap: "wrap", maxWidth: "100%" }}>
         <select

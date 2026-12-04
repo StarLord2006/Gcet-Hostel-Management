@@ -134,6 +134,7 @@ create policy "Admin delete ngl_messages" on ngl_messages for delete to authenti
 
 create policy "Public read notices" on notices for select to anon, authenticated using (true);
 create policy "Public insert notices" on notices for insert to anon, authenticated with check (true);
+create policy "Admin update notices" on notices for update to authenticated using (true) with check (true);
 create policy "Admin delete notices" on notices for delete to authenticated using (true);
 
 create policy "Public read lost_found" on lost_found for select to anon, authenticated using (true);

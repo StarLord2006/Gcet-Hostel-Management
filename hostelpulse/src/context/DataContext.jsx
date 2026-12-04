@@ -363,6 +363,11 @@ export function DataProvider({ children }) {
     if (supabase) await supabase.from("ngl_messages").delete().eq("id", id);
   };
 
+  const removeNglPhoto = async (id) => {
+    setNglMessages(prev => prev.map(m => m.id === id ? { ...m, photo: null } : m));
+    if (supabase) await supabase.from("ngl_messages").update({ photo_url: null }).eq("id", id);
+  };
+
   const updateComplaintStatus = async (id, status) => {
     setComplaints(prev => prev.map(c => c.id === id ? { ...c, status } : c));
     if (supabase) await supabase.from("complaints").update({ status }).eq("id", id);
@@ -373,14 +378,38 @@ export function DataProvider({ children }) {
     if (supabase) await supabase.from("complaints").delete().eq("id", id);
   };
 
+  const removeComplaintPhoto = async (id) => {
+    setComplaints(prev => prev.map(c => c.id === id ? { ...c, photo: null } : c));
+    if (supabase) await supabase.from("complaints").update({ photo_url: null }).eq("id", id);
+  };
+
   const deleteNotice = async (id) => {
     setNotices(prev => prev.filter(n => n.id !== id));
     if (supabase) await supabase.from("notices").delete().eq("id", id);
   };
 
+  const removeNoticePhoto = async (id) => {
+    setNotices(prev => prev.map(n => n.id === id ? { ...n, photo: null } : n));
+    if (supabase) await supabase.from("notices").update({ photo_url: null }).eq("id", id);
+  };
+
   const deleteLostFoundItem = async (id) => {
     setLostFound(prev => prev.filter(i => i.id !== id));
     if (supabase) await supabase.from("lost_found").delete().eq("id", id);
+  };
+
+  const removeLostFoundPhoto = async (id) => {
+    setLostFound(prev => prev.map(i => i.id === id ? { ...i, img: null } : i));
+    if (supabase) await supabase.from("lost_found").update({ img_url: null }).eq("id", id);
+  };
+
+  const removeDishPhoto = async (dishId) => {
+    setDishStats(prev => {
+      const cur = prev[dishId];
+      if (!cur) return prev;
+      return { ...prev, [dishId]: { ...cur, photo: null } };
+    });
+    if (supabase) await supabase.from("dish_ratings").update({ photo_url: null }).eq("dish_id", dishId);
   };
 
   const toggleLostFoundClaim = async (id) => {
@@ -445,10 +474,15 @@ export function DataProvider({ children }) {
       resetMenuToDefault,
       replaceWeeklyMenu,
       deleteNglMessage,
+      removeNglPhoto,
       updateComplaintStatus,
       deleteComplaint,
+      removeComplaintPhoto,
       deleteNotice,
+      removeNoticePhoto,
       deleteLostFoundItem,
+      removeLostFoundPhoto,
+      removeDishPhoto,
       toggleLostFoundClaim,
       deleteDishSuggestion,
       deleteAppReview,

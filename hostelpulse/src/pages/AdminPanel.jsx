@@ -25,6 +25,8 @@ export default function AdminPanel({ showToast }) {
   const {
     isCloudEnabled,
     weeklyMenu,
+    allDishes,
+    dishStats,
     accessCode,
     nglMessages,
     complaints,
@@ -39,11 +41,16 @@ export default function AdminPanel({ showToast }) {
     resetMenuToDefault,
     replaceWeeklyMenu,
     deleteNglMessage,
+    removeNglPhoto,
     updateComplaintStatus,
     deleteComplaint,
+    removeComplaintPhoto,
     addNotice,
     deleteNotice,
+    removeNoticePhoto,
     deleteLostFoundItem,
+    removeLostFoundPhoto,
+    removeDishPhoto,
     toggleLostFoundClaim,
     deleteDishSuggestion,
     deleteAppReview,
@@ -362,6 +369,30 @@ export default function AdminPanel({ showToast }) {
             ))}
             {currentDishes.length === 0 && <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No dishes in this meal slot.</p>}
           </div>
+
+          {/* Attached Dish Photos */}
+          {(() => {
+            const withPhotos = allDishes.filter(d => dishStats[d.id]?.photo);
+            if (withPhotos.length === 0) return null;
+            return (
+              <div style={{ marginTop: "0.5rem", paddingTop: "0.75rem", borderTop: "1px solid var(--outline-variant)" }}>
+                <h3 style={{ fontSize: 15, fontWeight: 600, marginBottom: "0.5rem" }}>Attached Dish Photos ({withPhotos.length})</h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
+                  {withPhotos.map(d => (
+                    <div key={d.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.75rem", padding: "0.5rem 0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                        <img src={dishStats[d.id].photo} alt={d.name} style={{ width: 44, height: 44, borderRadius: 6, objectFit: "cover" }} />
+                        <span style={{ fontSize: 13, fontWeight: 600 }}>{d.name} ({DAY_LABELS[d.day]})</span>
+                      </div>
+                      <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { removeDishPhoto(d.id); showToast("Dish photo removed"); }}>
+                        Remove Photo
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
         </div>
       )}
 
@@ -372,14 +403,24 @@ export default function AdminPanel({ showToast }) {
           {nglMessages.length === 0 ? <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No NGL messages.</p> : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               {nglMessages.map(m => (
-                <div key={m.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
-                  <div style={{ minWidth: 0 }}>
-                    <strong style={{ fontSize: 13 }}>{m.alias}</strong> <span style={{ fontSize: 11, color: "var(--on-surface-variant)" }}>• {m.time}</span>
-                    <p style={{ fontSize: 13, marginTop: 2 }}>{m.text || "(Photo)"}</p>
+                <div key={m.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", minWidth: 0, flex: 1 }}>
+                    {m.photo && <img src={m.photo} alt="NGL" style={{ width: 48, height: 48, borderRadius: 6, objectFit: "cover", flexShrink: 0 }} />}
+                    <div style={{ minWidth: 0 }}>
+                      <strong style={{ fontSize: 13 }}>{m.alias}</strong> <span style={{ fontSize: 11, color: "var(--on-surface-variant)" }}>• {m.time}</span>
+                      <p style={{ fontSize: 13, marginTop: 2 }}>{m.text || "(Photo)"}</p>
+                    </div>
                   </div>
-                  <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNglMessage(m.id); showToast("Message deleted"); }}>
-                    Delete
-                  </button>
+                  <div style={{ display: "flex", gap: "0.375rem" }}>
+                    {m.photo && (
+                      <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { removeNglPhoto(m.id); showToast("Photo removed"); }}>
+                        Remove Photo
+                      </button>
+                    )}
+                    <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNglMessage(m.id); showToast("Message deleted"); }}>
+                      Delete
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
@@ -395,17 +436,25 @@ export default function AdminPanel({ showToast }) {
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               {complaints.map(c => (
                 <div key={c.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
-                  <div style={{ flex: 1, minWidth: 200 }}>
-                    <span className="badge badge-primary">{c.category}</span> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>{c.location}</span>
-                    <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{c.title}</p>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flex: 1, minWidth: 200 }}>
+                    {c.photo && <img src={c.photo} alt="Complaint" style={{ width: 48, height: 48, borderRadius: 6, objectFit: "cover", flexShrink: 0 }} />}
+                    <div>
+                      <span className="badge badge-primary">{c.category}</span> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>{c.location}</span>
+                      <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{c.title}</p>
+                    </div>
                   </div>
-                  <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>
+                  <div style={{ display: "flex", gap: "0.5rem", alignItems: "center", flexWrap: "wrap" }}>
                     <select value={c.status || "seen"} onChange={e => { updateComplaintStatus(c.id, e.target.value); showToast("Status updated"); }}
                       style={{ padding: "0.375rem 0.5rem", borderRadius: "0.375rem", border: "1px solid var(--outline-variant)", fontSize: 12 }}>
                       <option value="seen">Seen</option>
                       <option value="in-progress">In Progress</option>
                       <option value="resolved">Resolved</option>
                     </select>
+                    {c.photo && (
+                      <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { removeComplaintPhoto(c.id); showToast("Photo removed"); }}>
+                        Remove Photo
+                      </button>
+                    )}
                     <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteComplaint(c.id); showToast("Complaint deleted"); }}>
                       Delete
                     </button>
@@ -440,14 +489,24 @@ export default function AdminPanel({ showToast }) {
             <button type="submit" className="btn btn-primary">Post</button>
           </form>
           {notices.map(n => (
-            <div key={n.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
-              <div>
-                <span className="badge badge-primary">{n.tag}</span>
-                <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{n.title}</p>
+            <div key={n.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                {n.photo && <img src={n.photo} alt="Notice" style={{ width: 48, height: 48, borderRadius: 6, objectFit: "cover" }} />}
+                <div>
+                  <span className="badge badge-primary">{n.tag}</span>
+                  <p style={{ fontSize: 14, fontWeight: 600, marginTop: 4 }}>{n.title}</p>
+                </div>
               </div>
-              <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNotice(n.id); showToast("Notice deleted"); }}>
-                Delete
-              </button>
+              <div style={{ display: "flex", gap: "0.375rem" }}>
+                {n.photo && (
+                  <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { removeNoticePhoto(n.id); showToast("Photo removed"); }}>
+                    Remove Photo
+                  </button>
+                )}
+                <button className="btn btn-secondary" style={{ fontSize: 12, color: "var(--error)" }} onClick={() => { deleteNotice(n.id); showToast("Notice deleted"); }}>
+                  Delete
+                </button>
+              </div>
             </div>
           ))}
         </div>
@@ -460,12 +519,20 @@ export default function AdminPanel({ showToast }) {
           {lostFound.length === 0 ? <p style={{ fontSize: 13, color: "var(--on-surface-variant)" }}>No items.</p> : (
             <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
               {lostFound.map(i => (
-                <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
-                  <div>
-                    <span className={`badge ${i.type === "Lost" ? "badge-error" : "badge-secondary"}`}>{i.type}</span>{" "}
-                    <strong style={{ fontSize: 14 }}>{i.name}</strong> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>• {i.loc}</span>
+                <div key={i.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem", padding: "0.75rem", borderRadius: "0.5rem", background: "var(--surface-low)" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+                    {i.img && <img src={i.img} alt={i.name} style={{ width: 48, height: 48, borderRadius: 6, objectFit: "cover" }} />}
+                    <div>
+                      <span className={`badge ${i.type === "Lost" ? "badge-error" : "badge-secondary"}`}>{i.type}</span>{" "}
+                      <strong style={{ fontSize: 14 }}>{i.name}</strong> <span style={{ fontSize: 12, color: "var(--on-surface-variant)" }}>• {i.loc}</span>
+                    </div>
                   </div>
-                  <div style={{ display: "flex", gap: "0.5rem" }}>
+                  <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+                    {i.img && (
+                      <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { removeLostFoundPhoto(i.id); showToast("Photo removed"); }}>
+                        Remove Photo
+                      </button>
+                    )}
                     <button className="btn btn-secondary" style={{ fontSize: 12 }} onClick={() => { toggleLostFoundClaim(i.id); showToast("Claim status toggled"); }}>
                       {i.claimed ? "Mark Unclaimed" : "Mark Claimed"}
                     </button>

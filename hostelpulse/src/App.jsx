@@ -28,6 +28,8 @@ export default function App() {
   const [isAdminRoute, setIsAdminRoute] = useState(isSecretAdminRoute);
 
   useEffect(() => {
+    const savedTheme = localStorage.getItem("hp_theme") || "sunset";
+    document.documentElement.setAttribute("data-theme", savedTheme);
     if (localStorage.getItem("hp_access")) setHasAccess(true);
     if (!localStorage.getItem("hp_device_id")) localStorage.setItem("hp_device_id", crypto.randomUUID());
 
