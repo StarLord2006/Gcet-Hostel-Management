@@ -8,7 +8,7 @@ import Noticeboard from "./pages/Noticeboard";
 import LostFound from "./pages/LostFound";
 import AppFeedback from "./pages/AppFeedback";
 import AdminPanel from "./pages/AdminPanel";
-import AccessGate from "./components/AccessGate";
+import WelcomePage from "./components/WelcomePage";
 import Toast from "./components/Toast";
 import { DataProvider } from "./context/DataContext";
 
@@ -22,7 +22,7 @@ function isSecretAdminRoute() {
 
 export default function App() {
   const [page, setPage] = useState("mess");
-  const [hasAccess, setHasAccess] = useState(false);
+  const [entered, setEntered] = useState(() => sessionStorage.getItem("hp_entered") === "1");
   const [toast, setToast] = useState(null);
   const [search, setSearch] = useState("");
   const [isAdminRoute, setIsAdminRoute] = useState(isSecretAdminRoute);
@@ -30,7 +30,6 @@ export default function App() {
   useEffect(() => {
     const savedTheme = localStorage.getItem("hp_theme") || "sunset";
     document.documentElement.setAttribute("data-theme", savedTheme);
-    if (localStorage.getItem("hp_access")) setHasAccess(true);
     if (!localStorage.getItem("hp_device_id")) localStorage.setItem("hp_device_id", crypto.randomUUID());
 
     const onHashOrPop = () => setIsAdminRoute(isSecretAdminRoute());
@@ -69,8 +68,16 @@ export default function App() {
     );
   }
 
-  if (!hasAccess) {
-    return <AccessGate onAccess={() => { localStorage.setItem("hp_access", "1"); setHasAccess(true); }} />;
+  if (!entered) {
+    return (
+      <WelcomePage
+        onEnter={(targetPage = "mess") => {
+          sessionStorage.setItem("hp_entered", "1");
+          setPage(targetPage);
+          setEntered(true);
+        }}
+      />
+    );
   }
 
   const pages = {
