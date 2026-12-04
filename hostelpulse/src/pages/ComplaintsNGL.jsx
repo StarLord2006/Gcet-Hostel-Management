@@ -87,7 +87,7 @@ export default function ComplaintsNGL({ showToast, search = "" }) {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.5rem", alignItems: "start" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.5rem", alignItems: "start" }}>
         {/* Feed */}
         <div style={{ display: "flex", flexDirection: "column", gap: "0.75rem" }}>
           {filtered.length === 0 ? (

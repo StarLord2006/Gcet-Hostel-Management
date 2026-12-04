@@ -35,7 +35,7 @@ export default function Noticeboard({ showToast, search = "" }) {
   };
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.5rem", alignItems: "start" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.5rem", alignItems: "start" }}>
       {/* Left: Noticeboard Feed */}
       <div>
         <div className="card" style={{ marginBottom: "1rem", background: "rgba(37,99,235,0.06)", borderColor: "var(--primary-light)" }}>

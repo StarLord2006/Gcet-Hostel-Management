@@ -38,7 +38,7 @@ export default function LostFound({ showToast, search = "" }) {
   };
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "1.5rem", alignItems: "start" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "1.5rem", alignItems: "start" }}>
       {/* Left: Board */}
       <div>
         <div className="card" style={{ marginBottom: "1rem" }}>

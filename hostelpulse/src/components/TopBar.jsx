@@ -28,29 +28,30 @@ export default function TopBar({ search, setSearch, onClearSearch }) {
           {isCloudEnabled ? "Cloud Live" : "Local Only"}
         </span>
       </div>
-      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", position: "relative", flexWrap: "wrap", maxWidth: "100%" }}>
         <select
           aria-label="Select Theme"
           value={theme}
           onChange={e => setTheme(e.target.value)}
           style={{
-            padding: "0.3rem 0.5rem", borderRadius: "0.5rem",
+            padding: "0.3rem 0.45rem", borderRadius: "0.5rem",
             border: "1px solid var(--outline-variant)", background: "var(--surface-low)",
             color: "var(--on-surface)", fontSize: 12, fontWeight: 600, cursor: "pointer",
+            maxWidth: 135,
           }}
         >
           {THEMES.map(t => (
             <option key={t.id} value={t.id}>{t.label}</option>
           ))}
         </select>
-        <div style={{ display: "flex", alignItems: "center", background: "var(--surface-low)", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", padding: "0.25rem 0.625rem" }}>
-          <span className="material-symbols-outlined" style={{ fontSize: 18, color: "var(--on-surface-variant)", marginRight: 6 }}>search</span>
+        <div style={{ display: "flex", alignItems: "center", background: "var(--surface-low)", borderRadius: "0.5rem", border: "1px solid var(--outline-variant)", padding: "0.25rem 0.5rem", flex: "1 1 110px", minWidth: 90, maxWidth: 170 }}>
+          <span className="material-symbols-outlined" style={{ fontSize: 18, color: "var(--on-surface-variant)", marginRight: 4 }}>search</span>
           <input
             type="text"
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search..."
-            style={{ border: "none", background: "transparent", outline: "none", fontSize: 13, width: 130, color: "var(--on-surface)" }}
+            style={{ border: "none", background: "transparent", outline: "none", fontSize: 13, width: "100%", minWidth: 0, color: "var(--on-surface)" }}
           />
           {search && (
             <button onClick={onClearSearch} style={{ background: "none", border: "none", cursor: "pointer", fontSize: 12, color: "var(--on-surface-variant)" }}>✕</button>

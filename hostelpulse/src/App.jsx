@@ -12,7 +12,7 @@ import AccessGate from "./components/AccessGate";
 import Toast from "./components/Toast";
 import { DataProvider } from "./context/DataContext";
 
-const ADMIN_SLUG = (import.meta.env.VITE_ADMIN_PATH || "bh1-owner-9482").replace(/^\/+/, "");
+const ADMIN_SLUG = (import.meta.env.VITE_ADMIN_PATH || "owner").replace(/^\/+/, "");
 
 function isSecretAdminRoute() {
   const path = window.location.pathname.replace(/^\/+|\/+$/g, "");
